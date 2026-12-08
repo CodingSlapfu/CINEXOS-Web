@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#09142f"/><stop offset=".48" stop-color="#253969"/><stop offset=".83" stop-color="#75628d"/><stop offset="1" stop-color="#c286a4"/></linearGradient>
+<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#233655"/><stop offset=".35" stop-color="#26365c"/><stop offset="1" stop-color="#0a1831"/></linearGradient>
+<radialGradient id="sun"><stop stop-color="#dfa9bb" stop-opacity=".8"/><stop offset="1" stop-color="#af76b6" stop-opacity="0"/></radialGradient>
+<linearGradient id="ribbon"><stop stop-color="#4d89b9" stop-opacity="0"/><stop offset=".45" stop-color="#6799d4" stop-opacity=".35"/><stop offset=".78" stop-color="#a68bdb" stop-opacity=".48"/><stop offset="1" stop-color="#8277ce" stop-opacity="0"/></linearGradient>
+<linearGradient id="logo" x2="1" y2="1"><stop stop-color="#91c9ee"/><stop offset=".55" stop-color="#7395e4"/><stop offset="1" stop-color="#c0a1ec"/></linearGradient>
+</defs>
+<rect width="1920" height="780" fill="url(#sky)"/>
+<ellipse cx="1040" cy="674" rx="700" ry="280" fill="url(#sun)"/>
+<path d="M-100 370 C380 540 690 35 1120 185 S1690 60 2050 -100 L2050 105 C1550 230 1420 355 1080 250 S420 600 -100 480Z" fill="url(#ribbon)" opacity=".62"/>
+<path d="M-160 580 C380 605 760 370 1040 390 S1600 140 2070 270 L2070 350 C1570 220 1460 460 1040 440 S400 660 -160 640Z" fill="url(#ribbon)" opacity=".36"/>
+<path d="M0 716L0 620 105 596 185 635 310 548 395 591 465 566 590 636 692 616 830 675 940 644 1040 696 1140 650 1245 615 1350 658 1480 542 1585 594 1720 494 1820 560 1920 510V780H0Z" fill="#34496c"/>
+<path d="M0 610L150 645 280 660 405 705 550 672 695 725 805 742 960 760 1120 731 1265 680 1410 697 1550 628 1680 610 1810 548 1920 585V795H0Z" fill="#152746"/>
+<path d="M0 685L195 717 410 760 610 779 900 789 1090 789 1315 770 1520 728 1705 682 1920 642V805H0Z" fill="#0d1c36"/>
+<rect y="790" width="1920" height="290" fill="url(#lake)"/>
+<ellipse cx="1050" cy="838" rx="530" ry="50" fill="url(#sun)" opacity=".45"/>
+<g fill="none" stroke="#8a9fc8" opacity=".13"><path d="M0 801H1920M175 825H860M1090 825H1790M320 860H1570M90 905H640M990 920H1800M340 995H1450" stroke-width="2"/></g>
+<path d="M1006 385 A57 57 0 1 0 1006 459 L989 443 A33 33 0 1 1 989 401Z" fill="url(#logo)"/>
+<text x="960" y="515" text-anchor="middle" fill="#edf0fa" font-family="sans-serif" font-size="43" letter-spacing="15">CINEX OS</text>
+<text x="960" y="550" text-anchor="middle" fill="#c2c9e1" font-family="sans-serif" font-size="15" letter-spacing="7">AURORA EDITION</text>
+</svg>
