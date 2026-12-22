@@ -16,7 +16,7 @@ for n in ('index.html','legacy/index.html'):
         elif not href.startswith(('https://','mailto:')):
             assert (p.parent/href).exists(),(n,href)
     for v in doc.xpath('//img/@src|//link/@href|//script/@src'):
-        if not v.startswith('https://'):assert (p.parent/v).is_file(),(n,v)
+        if not v.startswith('https://'):assert (p.parent/v.split("?",1)[0]).is_file(),(n,v)
     r[n]={'anchors':len(doc.xpath('//a[@href]')),'unique_ids':len(ids),'images_have_alt':True,'local_targets_exist':True,'semantic_main':True}
 doc=html.fromstring((root/'index.html').read_bytes())
 assert len(doc.xpath('//input[@type="radio" and @name="reactor"]'))==5

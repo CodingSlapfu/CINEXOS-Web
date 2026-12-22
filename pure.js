@@ -1,17 +1,24 @@
 'use strict';
 const motion = document.getElementById('motion');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-let manualPause = false;
+let choice = null;
+try { const value = sessionStorage.getItem("cinex-motion"); if(value==="play"||value==="pause")choice=value; } catch (_) {}
 function motionState(){
-  const paused = reduce.matches || manualPause;
+  const paused = choice==='pause'||(choice!== 'play'&&reduce.matches);
   document.body.classList.toggle('motion-off',paused);
   document.documentElement.classList.toggle('motion-off',paused);
+  document.documentElement.classList.toggle('motion-opt-in',choice==='play');
   motion.setAttribute('aria-pressed',String(paused));
-  motion.textContent = reduce.matches ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion';
-  motion.disabled = reduce.matches;
+  motion.textContent = paused ? 'Play motion' : 'Pause motion';
+  motion.title = paused && reduce.matches ? 'System reduced-motion preference is active. Play to opt in on this site.' : 'Toggle wallpaper and Reactor animations';
+  document.dispatchEvent(new Event('cinex-motion-change'));
 }
-motion.addEventListener('click',()=>{manualPause=!manualPause;motionState();});
-reduce.addEventListener('change',motionState);motionState();
+motion.addEventListener('click',()=>{
+  choice=document.body.classList.contains('motion-off')?'play':'pause';
+  try{sessionStorage.setItem("cinex-motion",choice)}catch(_){}
+  motionState();
+});
+reduce.addEventListener('change',()=>{choice=null;try{sessionStorage.removeItem("cinex-motion")}catch(_){}motionState()});motionState();
 document.addEventListener('visibilitychange',()=>{document.body.toggleAttribute('data-hidden',document.hidden);});
 const labels = {base:'BASE — calm white breathing.',gold:'SSJX1 — animated gold.',lightning:'SSJX2 — radiant gold / white.',god:'GOD — fiery red.',blue:'SSJ GOD — divine blue / white.'};
 const stage = document.getElementById('reactor-stage');

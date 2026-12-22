@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CINEX PURE software wallpaper test</title><link rel="stylesheet" href="../pure.css?v=2">
+<body><header><button id="motion" class="motion-button" aria-pressed="false">Pause motion</button> <button id="measure" class="motion-button">Run motion test</button></header>
+<main><section id="top" class="hero"><div class="atmosphere" aria-hidden="true"><canvas id="pure-wallpaper" width="800" height="450" data-renderer="static"></canvas><canvas id="prism-cpu" width="320" height="180" hidden></canvas></div><div class="hero-content"><h1>ALLPRISM software QA</h1><p id="wallpaper-status">Loading</p><pre id="result" style="white-space:pre-wrap">Click Run motion test.</pre></div></section><div id="reactor-stage" hidden></div><div id="reactor-status" hidden></div></main>
+<script>
+// Test fixture only: simulate absence of WebGL, without changing browser security.
+const actualGetContext=HTMLCanvasElement.prototype.getContext;
+HTMLCanvasElement.prototype.getContext=function(type,...options){return type.startsWith('webgl')?null:actualGetContext.call(this,type,...options)};
+</script><script src="../pure.js?v=2"></script><script src="../allprism.js?v=2"></script>
+<script>
+const run=document.getElementById('measure'),out=document.getElementById('result'),toggle=document.getElementById('motion'),cpu=document.getElementById('prism-cpu'),canvas=document.getElementById('pure-wallpaper');
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms)),sample=()=>new Uint8ClampedArray(cpu.getContext('2d').getImageData(0,0,cpu.width,cpu.height).data);
+const count=(a,b)=>{let n=0;for(let i=0;i<a.length;i+=4)if(a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2])n++;return n};
+run.onclick=async()=>{run.disabled=true;out.textContent='Testing…';const wasPaused=toggle.getAttribute('aria-pressed')==='true';try{
+ if(wasPaused)toggle.click();await wait(400);let a=sample();await wait(1200);const changed=count(a,sample());
+ toggle.click();await wait(200);a=sample();await wait(750);const paused=count(a,sample());
+ const result={renderer:canvas.dataset.renderer,framePixels:cpu.width*cpu.height,changedPixels:changed,pausedChangedPixels:paused,pass:canvas.dataset.renderer==='software'&&changed>0&&paused===0};out.textContent=JSON.stringify(result,null,2);
+ if(!wasPaused)toggle.click();
+ }catch(e){out.textContent=String(e)}finally{run.disabled=false}};
+</script></body></html>

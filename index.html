@@ -11,10 +11,10 @@
 <meta property="og:image" content="https://codingslapfu.github.io/CINEXOS-Web/assets/social-pure.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/pure-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="pure.css">
+<link rel="stylesheet" href="pure.css?v=2">
 <title>CINEX PURE — Small hardware. Pure potential.</title>
-<script defer src="pure.js"></script>
-<script defer src="allprism.js"></script>
+<script defer src="pure.js?v=2"></script>
+<script defer src="allprism.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,13 +29,13 @@
 </header>
 <main id="main">
   <section id="top" class="hero" aria-labelledby="hero-title">
-    <div class="atmosphere" aria-hidden="true"><canvas id="pure-wallpaper" width="800" height="450" data-renderer="static"></canvas></div>
+    <div class="atmosphere" aria-hidden="true"><canvas id="pure-wallpaper" width="800" height="450" data-renderer="static"></canvas><canvas id="prism-cpu" width="320" height="180" hidden></canvas></div>
     <div class="hero-content">
       <div class="eyebrow"><span class="status-dot"></span> CINEX PURE / DEVELOPMENT PREVIEW</div>
       <h1 id="hero-title">Small hardware.<br><span>Pure potential.</span></h1>
       <p class="lead">A quieter, more purposeful Android experience for compact hardware. A living desktop, an intelligent Reactor, and careful engineering that respects the silicon.</p>
       <div class="actions"><a class="button primary" href="#experience">Explore PURE <span aria-hidden="true">↓</span></a><a class="button secondary" href="#engineering">Engineering progress</a></div>
-      <div class="hero-caption">The original CINEX PURE ALLPRISM wallpaper shader and seasonal palette, rendered here as a WebGL port. Reduced motion or unavailable WebGL uses a source-derived still.</div>
+      <div class="hero-caption">The original CINEX PURE ALLPRISM wallpaper shader and seasonal palette, rendered here with the original WebGL shader or a lightweight software port. <span id="wallpaper-status" aria-live="polite">Wallpaper loading…</span></div>
     </div>
     <div class="hero-specs"><div><strong>H618</strong><span>4 × Cortex-A53</span></div><div><strong>Mali-G31</strong><span>Native graphics foundation</span></div><div><strong>1080p</strong><span>Experience target</span></div><div><strong>Recovery first</strong><span>Development only</span></div></div>
   </section>

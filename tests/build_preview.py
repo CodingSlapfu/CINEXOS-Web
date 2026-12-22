@@ -5,9 +5,9 @@ from pathlib import Path
 import html,base64
 p=Path('.')
 page=(p/'index.html').read_text()
-page=page.replace('<link rel="stylesheet" href="pure.css">','<style>'+(p/'pure.css').read_text()+'</style>')
+page=page.replace('<link rel="stylesheet" href="pure.css?v=2">','<style>'+(p/'pure.css').read_text()+'</style>')
 for name in ('pure.js','allprism.js'):
-    page=page.replace(f'<script defer src="{name}"></script>', '')
+    page=page.replace(f'<script defer src="{name}?v=2"></script>', '')
     page=page.replace('</body>', '<script>'+(p/name).read_text()+'</script></body>')
 for asset,mime in [('assets/pure-mark.svg','image/svg+xml'),('assets/aurora-ultra.webp','image/webp'),('assets/allprism-dec22.webp','image/webp')]:
     encoded='data:'+mime+';base64,'+base64.b64encode((p/asset).read_bytes()).decode()
