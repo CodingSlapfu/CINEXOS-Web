@@ -8,12 +8,13 @@
 <meta property="og:title" content="CINEX PURE — Small hardware. Pure potential.">
 <meta property="og:description" content="Purposeful Android, a living desktop, an intelligent Reactor and transparent engineering.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://codingslapfu.github.io/CINEXOS-Web/assets/social-preview.png">
+<meta property="og:image" content="https://codingslapfu.github.io/CINEXOS-Web/assets/social-pure.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/pure-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="pure.css">
 <title>CINEX PURE — Small hardware. Pure potential.</title>
 <script defer src="pure.js"></script>
+<script defer src="allprism.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,13 +29,13 @@
 </header>
 <main id="main">
   <section id="top" class="hero" aria-labelledby="hero-title">
-    <div class="atmosphere" aria-hidden="true"><div class="aurora"></div><div class="horizon"></div><div class="reflection"></div><div class="stars"></div></div>
+    <div class="atmosphere" aria-hidden="true"><canvas id="pure-wallpaper" width="800" height="450" data-renderer="static"></canvas></div>
     <div class="hero-content">
       <div class="eyebrow"><span class="status-dot"></span> CINEX PURE / DEVELOPMENT PREVIEW</div>
       <h1 id="hero-title">Small hardware.<br><span>Pure potential.</span></h1>
       <p class="lead">A quieter, more purposeful Android experience for compact hardware. A living desktop, an intelligent Reactor, and careful engineering that respects the silicon.</p>
       <div class="actions"><a class="button primary" href="#experience">Explore PURE <span aria-hidden="true">↓</span></a><a class="button secondary" href="#engineering">Engineering progress</a></div>
-      <div class="hero-caption">A new seasonal atmosphere inspired by the original CINEX Aurora visual identity. Website artwork, not a device screenshot.</div>
+      <div class="hero-caption">The original CINEX PURE ALLPRISM wallpaper shader and seasonal palette, rendered here as a WebGL port. Reduced motion or unavailable WebGL uses a source-derived still.</div>
     </div>
     <div class="hero-specs"><div><strong>H618</strong><span>4 × Cortex-A53</span></div><div><strong>Mali-G31</strong><span>Native graphics foundation</span></div><div><strong>1080p</strong><span>Experience target</span></div><div><strong>Recovery first</strong><span>Development only</span></div></div>
   </section>
@@ -42,10 +43,10 @@
     <div class="section-head"><div class="eyebrow">01 / EXPERIENCE</div><h2>Everything feels connected.</h2><p>Built on the stock Android foundation, CINEX PURE focuses on responsiveness, clean visuals and the hardware already inside the box.</p></div>
     <div class="grid features">
       <article class="card"><span class="tag qualified">Owner-tested baseline</span><h3>Purposeful Android</h3><p>Stock Android 12 foundation, retained native drivers and selective removal of unwanted applications. Exact board support and redistributed firmware are not implied.</p></article>
-      <article class="card"><span class="tag qualified">Owner-approved visual baseline</span><h3>Living desktop</h3><p>A custom CINEX desktop experience, animated seasonal wallpaper, keyboard and mouse workflow, and an integrated visual identity. Later post-reboot checks remain open.</p></article>
+      <article class="card"><span class="tag qualified">Owner-approved visual baseline</span><h3>Living desktop</h3><p>A custom CINEX desktop experience, animated seasonal wallpaper, keyboard and mouse workflow, and an integrated visual identity. The seasonal renderer and automatic desktop startup survived one warm reboot; performance consistency remained below target.</p></article>
       <article class="card"><span class="tag qualified">Measured earlier checkpoint</span><h3>Light on its feet</h3><p>FLOW 2.2 raised measured wallpaper cadence from 4.16 to 30.00 FPS while video playback remained 60 FPS in that test. ALLSYNC later restored approximately 60 FPS idle wallpaper.</p></article>
       <article class="card"><span class="tag qualified">Owner-confirmed playback</span><h3>1080p multimedia</h3><p>Official YouTube playback at 1080p was reported smooth with responsive scrolling on the Android baseline. This is owner observation, not a sustained frame-drop benchmark.</p></article>
-      <article class="card"><span class="tag qualified">Owner-approved appearance</span><h3>Intelligent front panel</h3><p>Custom clock and temperature display, coordinated RGB effects and a steady colon. The approved controller was restored; permanent boot integration remains under qualification.</p></article>
+      <article class="card"><span class="tag qualified">Owner-approved appearance</span><h3>Intelligent front panel</h3><p>Custom clock and temperature display, coordinated RGB effects and a steady colon. The approved controller automatically restored after one warm reboot with factory controllers stopped; broader persistence qualification remains open.</p></article>
       <article class="card"><span class="tag experimental">Engineering in progress</span><h3>Adaptive performance</h3><p>Objective: load-aware CPU/GPU performance while preserving thermal protections. Android clock/voltage changes beyond the qualified baseline are not yet approved.</p></article>
     </div>
   </section>
@@ -65,7 +66,7 @@
       </div>
     </div>
     <div class="evidence-strip"><div><strong>59.59 Hz</strong><span>Earlier measured controller cadence</span></div><div><strong>1.94%</strong><span>Earlier combined controller CPU, down from 9.77%</span></div><div><strong>720 KiB</strong><span>Earlier controller resident memory</span></div></div>
-    <p class="note">Controller measurements relate to an earlier physically tested checkpoint, not the website animation. A later permanent reboot integration has not yet been qualified.</p>
+    <p class="note">Controller measurements relate to an earlier physically tested checkpoint, not the website animation. One later warm reboot automatically restored the approved controller; broader persistence qualification remains open.</p>
   </section>
   <section id="hardware" class="section">
     <div class="section-head"><div class="eyebrow">03 / HARDWARE</div><h2>Real silicon. Real constraints.</h2><p>Primary development unit: T95Z Plus, Allwinner H618, 4 GB RAM / 64 GB storage, stock Android 12 kernel 5.4.125. ARM64-capable CPU with ARM32 Android userspace at the current verified baseline.</p></div>
@@ -79,11 +80,12 @@
       <article class="card"><span class="tag experimental">ALLSILICON / Unfulfilled</span><h3>Frequency and voltage</h3><p>Public H618 CPU OPPs and GPU tables audited against constraints. Reference 1512 MHz is speed-grade dependent, and 504 MHz reference GPU voltage is 950 mV. Earlier Linux undervolting is not Android qualification.</p></article>
       <article class="card"><span class="tag experimental">ALLGAMING / Unfulfilled</span><h3>Graphics compatibility</h3><p>Both donor Bionic runtimes executed native handle cloning with real local pipe FDs. Public reference layout: 232 bytes, 2 FDs and 53 integer slots. No actual cross-ABI hardware-buffer transport or gaming performance guarantee.</p></article>
       <article class="card"><span class="tag experimental">ALLSILENCE / Unfulfilled</span><h3>Audio refinement</h3><p>Two public reference audio bounds defects addressed in tested host snippets. Framework standby timing and analog power/mute sequencing investigated. Acoustic popping elimination remains unverified on hardware.</p></article>
-      <article class="card"><span class="tag experimental">ALLPRISM / In qualification</span><h3>Seasonal visual evolution</h3><p>Preserve the approved live wallpaper and Reactor. Prior measured cadence and owner confirmation remain distinct from future post-reboot performance regression checks.</p></article>
+      <article class="card"><span class="tag experimental">ALLPRISM / In qualification</span><h3>Seasonal visual evolution</h3><p>Preserve the approved live wallpaper and Reactor. Verified earlier three-round median: 59.547 FPS, 0.760% slow intervals (67.72% reduction). A single warm-reboot sample fell to 58.822 FPS and 2.003% slow intervals; ALLPRISM remains unfulfilled.</p></article>
       <article class="card"><span class="tag source">ALLASCENSION / Source level</span><h3>XXIII–XXX: engineering forward</h3><p>Reference graphics ownership, native handle validation, actual linker/ART/APEX requirements, split APK checks and Vulkan false-positive prevention. Fixture cases are modeled results, not physical benchmarks or new firmware.</p></article>
     </div>
     <details><summary>View measured engineering conditions</summary><div class="table-scroll"><table><thead><tr><th scope="col">Milestone</th><th scope="col">Evidence</th><th scope="col">Observed result / limitation</th></tr></thead><tbody>
     <tr><th scope="row">FLOW 2.2</th><td>Earlier physical wallpaper test</td><td>4.16 → 30.00 FPS; video cadence unchanged in test</td></tr>
+    <tr><th scope="row">ALLPRISM</th><td>Physical 1080p, three paired benchmark median; distinct single reboot sample</td><td>59.547 FPS / 0.760% slow intervals before reboot; 58.822 FPS / 2.003% after reboot. Automatic seasonal renderer and Reactor startup passed; performance gate failed.</td></tr>
     <tr><th scope="row">Reactor</th><td>Earlier physical controller measurement</td><td>9.77% → 1.94% combined CPU; 56.8 → 59.59 Hz</td></tr>
     <tr><th scope="row">XV</th><td>Unsigned host-only lab filesystems</td><td>3/3 read-only filesystem checks; not bootable firmware</td></tr>
     <tr><th scope="row">XVIII</th><td>Actual compiled AOSP compatibility checker</td><td>Candidate passed; two negative references failed</td></tr>

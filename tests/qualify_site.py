@@ -37,7 +37,7 @@ with sync_playwright() as pw:
         page.screenshot(path=str(out/(name+'.png')),full_page=True,animations='disabled')
         assert not errors,errors
         assert not failed,failed
-        assets=['pure.css','pure.js','assets/pure-mark.svg','assets/aurora-ultra.webp','assets/social-preview.png','legacy/']
+        assets=['pure.css','pure.js','allprism.js','assets/pure-mark.svg','assets/aurora-ultra.webp','assets/social-pure.jpg','assets/allprism-dec22.webp','legacy/']
         for path in assets:
             assert page.request.get(urljoin(a.url,path)).ok,path
         results.append({'view':name,'viewport':[w,h],'reduced_motion':motion,'navigation_network_idle_ms':elapsed,'dom_content_loaded_ms':round(nav['domContentLoadedEventEnd'],2),'raf_median_interval_ms':round(statistics.median(frames),2),'raf_p95_interval_ms':round(sorted(frames)[113],2),'samples_over_25ms':sum(f>25 for f in frames),'page_errors':errors,'failed_requests':failed,'anchors':len(page.locator('a[href^="#"]').all()),'layout_no_overflow':True})

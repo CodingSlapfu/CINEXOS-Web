@@ -25,14 +25,14 @@ assert doc.xpath('//button[@id="motion" and @aria-pressed]')
 assert {'experience','uses','hardware','allkernel','development'}.issubset(set(doc.xpath('//@id')))
 css=(root/'pure.css').read_text()
 assert '@media(prefers-reduced-motion:reduce)' in css and 'animation:none!important' in css
-assert 'data-hero-off' in css and 'data-reactor-off' in css and css.count('{')==css.count('}')
+assert 'IntersectionObserver' in (root/'allprism.js').read_text() and 'data-reactor-off' in css and css.count('{')==css.count('}')
 def luminance(v):
     c=[int(v[i:i+2],16)/255 for i in (0,2,4)]
     return sum(w*(x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) for w,x in zip((.2126,.7152,.0722),c))
 pairs=[('f6f8ff','080e1a'),('b8c6e0','19263e'),('b3d9ff','111d31'),('c5eacb','19263e'),('f8d4a0','19263e'),('b3d1ff','19263e'),('101d31','e3efff')]
 contrast=[round((max(luminance(a),luminance(b))+.05)/(min(luminance(a),luminance(b))+.05),2) for a,b in pairs]
 assert min(contrast)>=4.5
-r['main_static_asset_bytes']=sum((root/x).stat().st_size for x in ['index.html','pure.js','pure.css','assets/pure-mark.svg','assets/aurora-ultra.webp'])
+r['main_static_asset_bytes']=sum((root/x).stat().st_size for x in ['index.html','pure.js','pure.css','allprism.js','assets/pure-mark.svg','assets/aurora-ultra.webp','assets/allprism-dec22.webp'])
 r['tested_color_contrasts']=contrast
 r['limitations']='Static contract checks only; computed layout, render timing, and actual assistive technology/browser checks pending.'
 print(json.dumps(r,indent=2))
