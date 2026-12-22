@@ -6,3 +6,7 @@ Preview locally: `python3 -m http.server 8000` then open http://localhost:8000/.
 Reduced motion uses the system preference, by default. Play motion explicitly opts in to animation for this browser, even if the system preference requests reduced motion; Pause motion stops both wallpaper and Reactor. The visible wallpaper status reports the current renderer and playback state. Animations pause outside the viewport or when the tab is hidden. The Reactor presentation is explicitly illustrative, not live telemetry; transformation labels and cadence ranges are based on approved visual checkpoints.
 
 No unsigned lab ROMs are available to download. See the engineering status and historical site for conditions and limitations.
+
+## CINEX Quantum typography
+
+ALLTYPOGRAPHY completes the recovered original CINEX geometric lettering concept into three real local webfont weights: Light (300), Regular (400) and Medium (500). The three WOFF2 files in `assets/fonts/` are the same family delivered with the CINEX PURE font integration candidate; each covers 315 codepoints (including printable ASCII and Latin-1), with equal digit advances and native-font fallback for other characters. Display text, navigation, controls and measured-value labels use Quantum; body copy and detailed technical tables retain the platform UI font for readability at small sizes. No external font requests or protected OS font changes. This website font qualification does not establish physical Android APK deployment.

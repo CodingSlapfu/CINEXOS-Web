@@ -62,3 +62,25 @@ details{margin-top:20px;background:#101c2e;border:1px solid var(--line);border-r
 .team-member h4{font-size:1.55rem;letter-spacing:-.025em;color:var(--text);margin:7px 0}
 .team-member p{font-size:.91rem;margin-bottom:12px}.team-member strong{color:#e9efff}
 @media(max-width:720px){.team-roster{grid-template-columns:1fr}}
+
+/* ALLTYPOGRAPHY — CINEX Quantum (app-local original geometric family).
+   Self-hosted WOFF2, three real weights, native body text and missing-glyph fallback. */
+@font-face{font-family:"CINEX Quantum";src:url("assets/fonts/CINEXQuantum-Light.woff2") format("woff2");font-style:normal;font-weight:300;font-display:swap}
+@font-face{font-family:"CINEX Quantum";src:url("assets/fonts/CINEXQuantum-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"CINEX Quantum";src:url("assets/fonts/CINEXQuantum-Medium.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap}
+:root{--quantum:"CINEX Quantum",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+/* Larger display copy keeps the approved page hierarchy and generous spacing.
+   Paragraphs and technical tables remain native system UI for small-text readability. */
+.hero h1,.section h2,.section h3,.section h4,.wordmark,.eyebrow,.tag,nav a,.button,.motion-button,.reactor-panel strong,.reactor-panel legend,.hero-specs strong,.evidence-strip strong,.specs strong,.form-list strong,.stage-label,.steps strong,summary{
+ font-family:var(--quantum);font-synthesis:none;font-weight:500
+}
+.hero h1{font-weight:300;letter-spacing:-.018em;line-height:1.08}
+.section h2,.section h3,.section h4{letter-spacing:-.015em}
+.hero-specs strong,.evidence-strip strong,.specs strong{font-variant-numeric:tabular-nums;letter-spacing:0;font-weight:400}
+nav a,.motion-button,.button{font-weight:500;letter-spacing:0}
+.eyebrow,.tag,.stage-label{font-weight:500;letter-spacing:.08em}
+.wordmark{letter-spacing:.1em}
+.wordmark b{font-weight:500}
+/* UI labels may use platform fallback when an accented or symbol glyph is absent. */
+/* At 320 CSS px, preserve the three-column metrics without clipping BUSTER. */
+@media(max-width:360px){.evidence-strip strong{font-size:clamp(1.1rem,5.6vw,1.5rem)}}
