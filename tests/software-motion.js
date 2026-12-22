@@ -1,7 +1,7 @@
 'use strict';
 const {createPrismCPU,prismPalette}=require('../allprism.js');
 const assert=require('node:assert/strict'),crypto=require('node:crypto');
-const width=320,height=180;
+const width=800,height=450;
 let output;
 const canvas={width,height,getContext(k){assert.equal(k,'2d');return {createImageData(w,h){return {data:new Uint8ClampedArray(w*h*4)}},putImageData(img){output=Buffer.from(img.data)}}}};
 const run=createPrismCPU(canvas);

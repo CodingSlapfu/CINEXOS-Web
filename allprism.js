@@ -17,17 +17,35 @@ function createPrismCPU(canvas){
  const W=canvas.width,H=canvas.height,img=ctx.createImageData(W,H),p=img.data;
  const fract=x=>x-Math.floor(x),hash=(x,y)=>fract(52.982*fract(x*.06711056+y*.00583715));
  const smooth=(a,b,x)=>{let v=Math.max(0,Math.min(1,(x-a)/(b-a)));return v*v*(3-2*v)};
- const staticGlow=new Float32Array(W*H),noise=new Float32Array(W*H);
- for(let j=0;j<H;j++)for(let i=0;i<W;i++){const x=(i+.5)/W,y=1-(j+.5)/H,k=j*W+i;staticGlow[k]=Math.exp(-6*Math.hypot(x-.35,y-.21));noise[k]=(hash(i+.5,H-j-.5)-.5)*.009}
+ // 1/256 sampling with interpolation: the worst absolute error in exp(-x)
+ // is below 2e-6; values after 16 contribute less than one RGB byte.
+ const lut=Float64Array.from({length:4097},(_,i)=>Math.exp(-i/256));
+ const decay=x=>{if(x>=16)return 0;const f=x*256,i=f|0;return lut[i]+(lut[i+1]-lut[i])*(f-i)};
+ const staticGlow=new Float32Array(W*H),noise=new Float32Array(W*H),
+       xs=new Float64Array(W),ys=new Float64Array(H),shade=new Float64Array(W),mask=new Float64Array(W),
+       h=new Float64Array(W),b=new Float64Array(W),rr=new Float64Array(W),
+       r0=new Float64Array(W),r1=new Float64Array(W),r2=new Float64Array(W),r3=new Float64Array(W),
+       xp=new Float64Array(W),yp=new Float64Array(H),xi=new Int32Array(W),yi=new Int32Array(H),
+       cellX=new Float64Array(28*17),cellY=new Float64Array(28*17),cellPower=new Float64Array(28*17);
+ for(let i=0;i<W;i++){const x=xs[i]=(i+.5)/W;shade[i]=.68+.32*smooth(.02,.5,x);mask[i]=smooth(.04,.84,x);rr[i]=((x-.78)*1.18)**2}
+ for(let j=0;j<H;j++){const y=ys[j]=1-(j+.5)/H;for(let i=0;i<W;i++){const x=xs[i],k=j*W+i;staticGlow[k]=Math.exp(-6*Math.sqrt((x-.35)**2+(y-.21)**2));noise[k]=(hash(i+.5,H-j-.5)-.5)*.009}}
  return function(t,P){
   const wx=.17*Math.sin(.37*t),wy=.16*Math.cos(.39*t),wz=.04*Math.sin(.32*t);
-  for(let i=0;i<W;i++){
-   const x=(i+.5)/W,h=.42+.215*Math.sin(5.3*x-2.86+wx)+.055*Math.sin(10*x+t*.24),b=.25+.19*Math.sin(4.7*x-1.8+wy)+.095*Math.cos(6*x-.19*t),mask=smooth(.04,.84,x),shade=.68+.32*smooth(.02,.5,x),r0=.036*Math.sin(5*x+.27*t),r1=.018+.036*Math.sin(5*x+.27*t+.44),r2=.036+.036*Math.sin(5*x+.27*t+.88),r3=.054+.036*Math.sin(5*x+.27*t+1.32),px=x*26+t*.07,ix=Math.floor(px),xr=(x-.78)*1.18;
-   for(let j=0;j<H;j++){
-    const y=1-(j+.5)/H,d=y-h,g=y-b,k=j*W+i,py=y*15-t*.11,iy=Math.floor(py),seed=hash(ix,iy),fx=fract(px)-.22-.56*seed,fy=fract(py)-.22-.56*hash(ix+4,iy+4);
-    const a2=Math.exp(-5*Math.hypot(xr,y-.53-wz)),a3=mask*Math.exp(-9*Math.abs(d)),a4=mask*Math.exp(-195*Math.abs(d)),a5=mask*(Math.exp(-230*Math.abs(d+r0))+Math.exp(-230*Math.abs(d+r1))+Math.exp(-230*Math.abs(d+r2))+Math.exp(-230*Math.abs(d+r3))),a6=Math.exp(-10*Math.abs(g)),a7=Math.exp(-134*Math.abs(g)),a8=staticGlow[k],a9=smooth(.72,1,seed)*(.42+.3*Math.sin(1.1*t+seed*60))*Math.exp(-700*(fx*fx+fy*fy));
-    for(let c=0;c<3;c++)p[k*4+c]=255*((P[c]*(1-y)+P[3+c]*y+P[6+c]*a2+P[9+c]*a3+P[12+c]*a4+P[15+c]*a5+P[18+c]*a6+P[21+c]*a7+P[24+c]*a8+P[27+c]*a9)*shade+noise[k]);
-    p[k*4+3]=255;
+  const left=Math.floor(t*.07),bottom=Math.floor(-t*.11);
+  // Particle seed and twinkle depend on the cell, not each fragment.
+  for(let j=0;j<17;j++)for(let i=0;i<28;i++){const k=j*28+i,ix=i+left,iy=j+bottom,seed=hash(ix,iy);cellX[k]=.22+.56*seed;cellY[k]=.22+.56*hash(ix+4,iy+4);cellPower[k]=smooth(.72,1,seed)*(.42+.3*Math.sin(1.1*t+seed*60))}
+  for(let i=0;i<W;i++){const x=xs[i],px=x*26+t*.07;h[i]=.42+.215*Math.sin(5.3*x-2.86+wx)+.055*Math.sin(10*x+t*.24);b[i]=.25+.19*Math.sin(4.7*x-1.8+wy)+.095*Math.cos(6*x-.19*t);r0[i]=.036*Math.sin(5*x+.27*t);r1[i]=.018+.036*Math.sin(5*x+.27*t+.44);r2[i]=.036+.036*Math.sin(5*x+.27*t+.88);r3[i]=.054+.036*Math.sin(5*x+.27*t+1.32);xi[i]=Math.floor(px)-left;xp[i]=fract(px)}
+  for(let j=0;j<H;j++){const py=ys[j]*15-t*.11;yi[j]=(Math.floor(py)-bottom)*28;yp[j]=fract(py)}
+  for(let j=0;j<H;j++){
+   const y=ys[j],dy=(y-.53-wz)**2;
+   const baseR=P[0]*(1-y)+P[3]*y,baseG=P[1]*(1-y)+P[4]*y,baseB=P[2]*(1-y)+P[5]*y;
+   for(let i=0;i<W;i++){
+    const d=y-h[i],g=y-b[i],k=j*W+i,idx=4*k,cell=yi[j]+xi[i],fx=xp[i]-cellX[cell],fy=yp[j]-cellY[cell];
+    const a2=decay(5*Math.sqrt(rr[i]+dy)),a3=mask[i]*decay(9*Math.abs(d)),a4=mask[i]*decay(195*Math.abs(d)),a5=mask[i]*(decay(230*Math.abs(d+r0[i]))+decay(230*Math.abs(d+r1[i]))+decay(230*Math.abs(d+r2[i]))+decay(230*Math.abs(d+r3[i]))),a6=decay(10*Math.abs(g)),a7=decay(134*Math.abs(g)),a8=staticGlow[k],a9=cellPower[cell]*decay(700*(fx*fx+fy*fy)),s=shade[i],n=noise[k];
+    p[idx]=255*((baseR+P[6]*a2+P[9]*a3+P[12]*a4+P[15]*a5+P[18]*a6+P[21]*a7+P[24]*a8+P[27]*a9)*s+n);
+    p[idx+1]=255*((baseG+P[7]*a2+P[10]*a3+P[13]*a4+P[16]*a5+P[19]*a6+P[22]*a7+P[25]*a8+P[28]*a9)*s+n);
+    p[idx+2]=255*((baseB+P[8]*a2+P[11]*a3+P[14]*a4+P[17]*a5+P[20]*a6+P[23]*a7+P[26]*a8+P[29]*a9)*s+n);
+    p[idx+3]=255;
    }
   }
   ctx.putImageData(img,0,0);
@@ -38,8 +56,8 @@ function setupPrism(){
  const canvas=document.getElementById('pure-wallpaper');
  if(!canvas)return;
  const cpuCanvas=document.getElementById('prism-cpu'),status=document.getElementById('wallpaper-status');
- let cpuDraw=null,renderer='static',cpuInterval=66.67;
- function state(){if(status)status.textContent=renderer==='static'?'Static wallpaper (renderer unavailable).':(motion()?'Live wallpaper':'Wallpaper paused')+' · '+(renderer==='webgl'?'WebGL':'software render')+'.';}
+ let cpuDraw=null,renderer='static',cpuInterval=50,cpuSlow=0;
+ function state(){if(status){const value=renderer==='static'?'Static wallpaper (renderer unavailable).':(motion()?'Live wallpaper':'Wallpaper paused')+' · '+(renderer==='webgl'?'WebGL':'software '+cpuCanvas.width+'×'+cpuCanvas.height)+'.';if(status.textContent!==value)status.textContent=value;}}
  function fallback(){glReady=false;canvas.classList.remove('ready'); try{cpuDraw=cpuDraw||createPrismCPU(cpuCanvas)}catch(_){cpuDraw=null}renderer=cpuDraw?'software':'static';canvas.dataset.renderer=renderer;if(cpuDraw){cpuCanvas.hidden=false;cpuCanvas.classList.add('ready');draw(time)}state();return !!cpuDraw;}
  let gl=null,program=null,buffer=null,clock,waves,palette;
  let frame=0,last=0,time=0,visible=true,disposed=false,active=prismPalette(new Date()),origin=null,destination=null,transitionStart=0,midnight=0;
@@ -60,7 +78,7 @@ function setupPrism(){
    glReady=true;renderer='webgl';canvas.dataset.renderer='webgl';cpuCanvas.hidden=true;cpuCanvas.classList.remove('ready');gl.uniform3fv(palette,active);draw(0);canvas.classList.add('ready');return true;
   }catch(err){console.warn('CINEX PURE wallpaper using software fallback:',err.message);return fallback();}
  }
- function draw(t){if(!glReady){if(cpuDraw){const begin=performance.now();cpuDraw(t,active);cpuInterval=Math.max(66.67,Math.min(1000,(performance.now()-begin)*4))}return;}gl.uniform1f(clock,t);gl.uniform3f(waves,.17*Math.sin(.37*t),.16*Math.cos(.39*t),.04*Math.sin(.32*t));gl.drawArrays(gl.TRIANGLE_STRIP,0,802)}
+ function draw(t){if(!glReady){if(cpuDraw){const begin=performance.now();cpuDraw(t,active);const cost=performance.now()-begin;cpuInterval=Math.max(50,Math.min(1000,cost*3));if(cost>52&&cpuCanvas.width>480){cpuSlow++;if(cpuSlow>=5){cpuCanvas.width=cpuCanvas.width>640?640:480;cpuCanvas.height=cpuCanvas.width*9/16;cpuDraw=createPrismCPU(cpuCanvas);cpuDraw(t,active);cpuSlow=0;state()}}else cpuSlow=0}return;}gl.uniform1f(clock,t);gl.uniform3f(waves,.17*Math.sin(.37*t),.16*Math.cos(.39*t),.04*Math.sin(.32*t));gl.drawArrays(gl.TRIANGLE_STRIP,0,802)}
  function stop(){if(frame){cancelAnimationFrame(frame);frame=0}last=0}
  function colorAt(now){if(!destination)return;const t=motion()?Math.min(1,(now-transitionStart)/8000):1,s=t*t*(3-2*t);for(let i=0;i<30;i++)active[i]=origin[i]+(destination[i]-origin[i])*s;if(glReady)gl.uniform3fv(palette,active);if(t>=1){origin=null;destination=null}}
  function loop(now){
