@@ -5,7 +5,7 @@ from pathlib import Path
 import html,base64
 p=Path('.')
 page=(p/'index.html').read_text()
-page=page.replace('<link rel="stylesheet" href="pure.css?v=4">','<style>'+(p/'pure.css').read_text()+'</style>')
+page=page.replace('<link rel="stylesheet" href="pure.css?v=5">','<style>'+(p/'pure.css').read_text()+'</style>')
 for name in ('pure.js','allprism.js'):
     page=page.replace(f'<script defer src="{name}?v=4"></script>', '')
     page=page.replace('</body>', '<script>'+(p/name).read_text()+'</script></body>')

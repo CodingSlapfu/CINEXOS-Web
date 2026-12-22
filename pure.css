@@ -56,3 +56,9 @@ details{margin-top:20px;background:#101c2e;border:1px solid var(--line);border-r
 .lore-symbol{font-size:2rem;color:#ffd398;line-height:1}.lore-banner p{font-size:.9rem}
 @media(max-width:850px){.form-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.form-list{grid-template-columns:1fr}.form-list>div{grid-template-columns:28px minmax(0,1fr);gap:4px 10px}.form-list>div>span:last-child{grid-column:2}.story-timeline{grid-template-columns:1fr}.lore-banner{align-items:flex-start}}
+.team-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:25px 0 10px}
+.team-member{background:linear-gradient(145deg,#142136,#101928);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.team-member.beerus{border-top:2px solid #b6a1f4}.team-member.whis{border-top:2px solid #93e8e3}
+.team-member h4{font-size:1.55rem;letter-spacing:-.025em;color:var(--text);margin:7px 0}
+.team-member p{font-size:.91rem;margin-bottom:12px}.team-member strong{color:#e9efff}
+@media(max-width:720px){.team-roster{grid-template-columns:1fr}}

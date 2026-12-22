@@ -22,7 +22,7 @@ doc=html.fromstring((root/'index.html').read_bytes())
 assert len(doc.xpath('//input[@type="radio" and @name="reactor"]'))==5
 assert doc.xpath('//section[@id="journey"]') and doc.xpath('//article[@id="bulma"]')
 assert (root/'prism-worker.js').is_file()
-assert 'TWO entire dumpling stores' in doc.text_content() and 'not official character art' in doc.text_content()
+assert 'TWO entire dumpling stores' in doc.text_content() and 'no franchise affiliation' in doc.text_content()
 assert len(doc.xpath('//fieldset/legend'))==1
 assert doc.xpath('//button[@id="motion" and @aria-pressed]')
 assert {'experience','uses','hardware','allkernel','development'}.issubset(set(doc.xpath('//@id')))
