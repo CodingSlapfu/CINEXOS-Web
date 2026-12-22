@@ -12,7 +12,7 @@ function prismPalette(date){
 }
 // Software port of the same Aura equations and seasonal palette. Sample at a
 // lower resolution and cap cadence to keep systems without WebGL responsive.
-function createPrismCPU(canvas){
+function createPrismCPU(canvas,top=0,fullHeight=canvas.height){
  const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return null;
  const W=canvas.width,H=canvas.height,img=ctx.createImageData(W,H),p=img.data;
  const fract=x=>x-Math.floor(x),hash=(x,y)=>fract(52.982*fract(x*.06711056+y*.00583715));
@@ -28,7 +28,7 @@ function createPrismCPU(canvas){
        xp=new Float64Array(W),yp=new Float64Array(H),xi=new Int32Array(W),yi=new Int32Array(H),
        cellX=new Float64Array(28*17),cellY=new Float64Array(28*17),cellPower=new Float64Array(28*17);
  for(let i=0;i<W;i++){const x=xs[i]=(i+.5)/W;shade[i]=.68+.32*smooth(.02,.5,x);mask[i]=smooth(.04,.84,x);rr[i]=((x-.78)*1.18)**2}
- for(let j=0;j<H;j++){const y=ys[j]=1-(j+.5)/H;for(let i=0;i<W;i++){const x=xs[i],k=j*W+i;staticGlow[k]=Math.exp(-6*Math.sqrt((x-.35)**2+(y-.21)**2));noise[k]=(hash(i+.5,H-j-.5)-.5)*.009}}
+ for(let j=0;j<H;j++){const y=ys[j]=1-(top+j+.5)/fullHeight;for(let i=0;i<W;i++){const x=xs[i],k=j*W+i;staticGlow[k]=Math.exp(-6*Math.sqrt((x-.35)**2+(y-.21)**2));noise[k]=(hash(i+.5,fullHeight-top-j-.5)-.5)*.009}}
  return function(t,P){
   const wx=.17*Math.sin(.37*t),wy=.16*Math.cos(.39*t),wz=.04*Math.sin(.32*t);
   const left=Math.floor(t*.07),bottom=Math.floor(-t*.11);
@@ -52,13 +52,71 @@ function createPrismCPU(canvas){
  }
 }
 
+// Website-specific quality tiers; preserve the Android shader and palette.
+function prismRenderWidth(width){return width>=1100?1920:width>=760?1440:width>=420?1280:960}
+function lowerPrismWidth(width){return width>1440?1440:width>1280?1280:width>960?960:width>800?800:width>640?640:480}
+function createPrismPool(url,width,count){
+ const height=width*9/16,workers=[],pending=new Map();let disposed=false,serial=0;
+ const stop=()=>{disposed=true;for(const worker of workers)worker.terminate();for(const call of pending.values())call.fail(new Error('Renderer stopped'));pending.clear()};
+ try{for(let n=0;n<count;n++){
+  const top=Math.floor(height*n/count),end=Math.floor(height*(n+1)/count);
+  const worker=new Worker(url);workers.push(worker);
+  worker.postMessage({type:'init',width,fullHeight:height,top,rows:end-top});
+  worker.onerror=e=>{for(const call of pending.values())call.fail(new Error(e.message||'Wallpaper worker failed'));pending.clear();stop()};
+ }}catch(error){stop();throw error}
+ function render(t,palette){if(disposed)return Promise.reject(new Error('Renderer stopped'));return new Promise((resolve,reject)=>{
+  const id=++serial,rgba=new Uint8ClampedArray(width*height*4),seen=new Set();
+  const timeout=setTimeout(()=>fail(new Error('Wallpaper renderer timed out')),5000);
+  function cleanup(){clearTimeout(timeout);pending.delete(id);for(const worker of workers)worker.onmessage=null}
+  function fail(error){cleanup();reject(error)}
+  pending.set(id,{fail});
+  workers.forEach((worker,n)=>{worker.onmessage=event=>{
+   const data=event.data;if(data.id!==id)return;if(data.error){fail(new Error(data.error));return}
+   const top=Math.floor(height*n/count),rows=Math.floor(height*(n+1)/count)-top;
+   if(seen.has(n)||data.top!==top||data.buffer.byteLength!==width*rows*4){fail(new Error('Invalid wallpaper tile'));return}
+   seen.add(n);rgba.set(new Uint8ClampedArray(data.buffer),top*width*4);
+   if(seen.size===count){cleanup();resolve(rgba)}
+  };worker.postMessage({type:'frame',id,t,palette})})
+ })}
+ return {width,height,render,stop}
+}
+
 function setupPrism(){
  const canvas=document.getElementById('pure-wallpaper');
  if(!canvas)return;
  const cpuCanvas=document.getElementById('prism-cpu'),status=document.getElementById('wallpaper-status');
- let cpuDraw=null,renderer='static',cpuInterval=50,cpuSlow=0;
- function state(){if(status){const value=renderer==='static'?'Static wallpaper (renderer unavailable).':(motion()?'Live wallpaper':'Wallpaper paused')+' · '+(renderer==='webgl'?'WebGL':'software '+cpuCanvas.width+'×'+cpuCanvas.height)+'.';if(status.textContent!==value)status.textContent=value;}}
- function fallback(){glReady=false;canvas.classList.remove('ready'); try{cpuDraw=cpuDraw||createPrismCPU(cpuCanvas)}catch(_){cpuDraw=null}renderer=cpuDraw?'software':'static';canvas.dataset.renderer=renderer;if(cpuDraw){cpuCanvas.hidden=false;cpuCanvas.classList.add('ready');draw(time)}state();return !!cpuDraw;}
+ let cpuDraw=null,cpuPool=null,cpuBusy=false,renderer='static',cpuInterval=50,cpuSlow=0,cpuTarget=0,cpuGeneration=0,gpuSlow=0;
+ const qualityWidth=prismRenderWidth(window.innerWidth);
+ const script=document.currentScript;
+ const workerURL=new URL('prism-worker.js?v=4',script&&script.src?script.src:document.baseURI);
+ const workerCount=Math.min(4,Math.max(1,Math.floor((navigator.hardwareConcurrency||2)/2)));
+ const cpuCtx=()=>cpuCanvas.getContext('2d',{alpha:false});
+ function resetWorkers(){cpuGeneration++;cpuBusy=false;if(cpuPool){cpuPool.stop();cpuPool=null}}
+ function initSoftware(width,useWorkers=true){resetWorkers();cpuDraw=null;cpuTarget=width;cpuSlow=0;
+  try{if(useWorkers&&typeof Worker!=='undefined'&&cpuCtx()){cpuPool=createPrismPool(workerURL,width,workerCount);return true}}catch(_){}
+  try{cpuTarget=Math.min(width,960);cpuCanvas.width=cpuTarget;cpuCanvas.height=cpuTarget*9/16;cpuDraw=createPrismCPU(cpuCanvas);return !!cpuDraw}catch(_){return false}
+ }
+ function showSoftware(){cpuCanvas.hidden=false;cpuCanvas.classList.add('ready');cpuCanvas.dataset.workers=cpuPool?String(workerCount):"0";cpuCanvas.dataset.frames=String(Number(cpuCanvas.dataset.frames||0)+1);state()}
+ function softwareCost(cost){cpuInterval=Math.max(50,Math.min(1000,cost*(cpuPool?1.65:3)));
+  if(cost>(cpuPool?150:52)&&cpuTarget>480){if(++cpuSlow>=5){
+   const next=lowerPrismWidth(cpuTarget),parallel=!!cpuPool;if(!initSoftware(next,parallel)){renderer='static';canvas.dataset.renderer=renderer;state()}
+  }}else cpuSlow=0;
+ }
+ function renderSoftware(t){
+  if(cpuBusy)return;
+  if(cpuPool){
+   cpuBusy=true;const gen=cpuGeneration,pool=cpuPool,begin=performance.now(),wasMoving=motion();
+   pool.render(t,new Float32Array(active)).then(pixels=>{
+    if(gen!==cpuGeneration||renderer!=='software'||disposed)return;
+    cpuBusy=false;
+    if(wasMoving&&!motion()&&cpuCanvas.classList.contains('ready'))return;
+    if(cpuCanvas.width!==pool.width||cpuCanvas.height!==pool.height){cpuCanvas.width=pool.width;cpuCanvas.height=pool.height}
+    cpuCtx().putImageData(new ImageData(pixels,pool.width,pool.height),0,0);showSoftware();softwareCost(performance.now()-begin);
+   }).catch(()=>{if(gen!==cpuGeneration||disposed)return;cpuBusy=false;if(initSoftware(Math.min(cpuTarget,960),false)){renderSoftware(t)}else{renderer='static';canvas.dataset.renderer=renderer;state()}});
+  }else if(cpuDraw){const begin=performance.now();cpuDraw(t,active);showSoftware();softwareCost(performance.now()-begin)}
+ }
+ function state(){if(status){const value=renderer==='static'?'Static wallpaper (renderer unavailable).':(motion()?'Live wallpaper':'Wallpaper paused')+' · '+(renderer==='webgl'?'WebGL '+canvas.width+'×'+canvas.height:'software '+(cpuCanvas.classList.contains('ready')?cpuCanvas.width+'×'+cpuCanvas.height:'loading'))+'.';if(status.textContent!==value)status.textContent=value;}}
+ function fallback(){glReady=false;canvas.classList.remove('ready');renderer=initSoftware(qualityWidth)?'software':'static';canvas.dataset.renderer=renderer;if(renderer==='software')renderSoftware(time);state();return renderer==='software';}
  let gl=null,program=null,buffer=null,clock,waves,palette;
  let frame=0,last=0,time=0,visible=true,disposed=false,active=prismPalette(new Date()),origin=null,destination=null,transitionStart=0,midnight=0;
  let glReady=false;
@@ -74,21 +132,22 @@ function setupPrism(){
    gl.deleteShader(vs);gl.deleteShader(fs);gl.useProgram(program);buffer=gl.createBuffer();
    const tri=new Float32Array(1604);for(let i=0;i<=400;i++){const x=-1+2*i/400;tri.set([x,-1,x,1],4*i)}
    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,tri,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-   clock=gl.getUniformLocation(program,'t');waves=gl.getUniformLocation(program,'waves');palette=gl.getUniformLocation(program,'palette[0]');gl.viewport(0,0,800,450);
-   glReady=true;renderer='webgl';canvas.dataset.renderer='webgl';cpuCanvas.hidden=true;cpuCanvas.classList.remove('ready');gl.uniform3fv(palette,active);draw(0);canvas.classList.add('ready');return true;
+   clock=gl.getUniformLocation(program,'t');waves=gl.getUniformLocation(program,'waves');palette=gl.getUniformLocation(program,'palette[0]');canvas.width=qualityWidth;canvas.height=qualityWidth*9/16;gl.viewport(0,0,canvas.width,canvas.height);
+   resetWorkers();glReady=true;renderer='webgl';canvas.dataset.renderer='webgl';cpuCanvas.hidden=true;cpuCanvas.classList.remove('ready');gl.uniform3fv(palette,active);draw(0);canvas.classList.add('ready');return true;
   }catch(err){console.warn('CINEX PURE wallpaper using software fallback:',err.message);return fallback();}
  }
- function draw(t){if(!glReady){if(cpuDraw){const begin=performance.now();cpuDraw(t,active);const cost=performance.now()-begin;cpuInterval=Math.max(50,Math.min(1000,cost*3));if(cost>52&&cpuCanvas.width>480){cpuSlow++;if(cpuSlow>=5){cpuCanvas.width=cpuCanvas.width>640?640:480;cpuCanvas.height=cpuCanvas.width*9/16;cpuDraw=createPrismCPU(cpuCanvas);cpuDraw(t,active);cpuSlow=0;state()}}else cpuSlow=0}return;}gl.uniform1f(clock,t);gl.uniform3f(waves,.17*Math.sin(.37*t),.16*Math.cos(.39*t),.04*Math.sin(.32*t));gl.drawArrays(gl.TRIANGLE_STRIP,0,802)}
+ function draw(t){if(!glReady){if(renderer==='software')renderSoftware(t);return}gl.uniform1f(clock,t);gl.uniform3f(waves,.17*Math.sin(.37*t),.16*Math.cos(.39*t),.04*Math.sin(.32*t));gl.drawArrays(gl.TRIANGLE_STRIP,0,802)}
  function stop(){if(frame){cancelAnimationFrame(frame);frame=0}last=0}
  function colorAt(now){if(!destination)return;const t=motion()?Math.min(1,(now-transitionStart)/8000):1,s=t*t*(3-2*t);for(let i=0;i<30;i++)active[i]=origin[i]+(destination[i]-origin[i])*s;if(glReady)gl.uniform3fv(palette,active);if(t>=1){origin=null;destination=null}}
  function loop(now){
   frame=0;if(renderer==='static'||!motion()||disposed)return;
   // Browser-only cap: the original GPU surface and actual shader stay intact.
   // Use at most 30 FPS for the showcase; advance phase by time, not frame count.
-  if(!last||now-last>=(glReady?32:cpuInterval)){if(last)time+=Math.min(now-last,1000)*.0015;last=now;colorAt(now);draw(time);}
+  if(glReady&&last&&now-last>80&&canvas.width>800){if(++gpuSlow>=4){canvas.width=lowerPrismWidth(canvas.width);canvas.height=canvas.width*9/16;gl.viewport(0,0,canvas.width,canvas.height);gpuSlow=0;state()}}else if(glReady)gpuSlow=0;
+  if(!cpuBusy&&(!last||now-last>=(glReady?32:cpuInterval))){if(last)time+=Math.min(now-last,1000)*.0015;last=now;colorAt(now);draw(time);}
   frame=requestAnimationFrame(loop);
  }
- function sync(){state();if(renderer==='static'||disposed)return;if(motion()){if(!frame)frame=requestAnimationFrame(loop)}else{stop();colorAt(performance.now());draw(time)}}
+ function sync(){state();if(renderer==='static'||disposed)return;if(motion()){if(!frame)frame=requestAnimationFrame(loop)}else{stop();colorAt(performance.now());if(glReady||!cpuCanvas.classList.contains('ready'))draw(time)}}
  function updateDay(){if(disposed)return;const now=new Date(),wanted=prismPalette(now);if(wanted.some((v,i)=>v!==active[i])){origin=new Float32Array(active);destination=wanted;transitionStart=performance.now();if(renderer!=='static'&&!motion()){colorAt(transitionStart);draw(time)}};clearTimeout(midnight);const next=new Date(now);next.setHours(24,0,0,0);midnight=setTimeout(updateDay,Math.max(500,next-now+50));sync()}
  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();stop();fallback();sync()});
  canvas.addEventListener('webglcontextrestored',()=>{if(init())sync()});
@@ -96,10 +155,10 @@ function setupPrism(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDay();sync()});
  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',sync);
  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.01}).observe(canvas);
- window.addEventListener('pagehide',()=>{disposed=true;stop();clearTimeout(midnight);});
- window.addEventListener('pageshow',e=>{if(e.persisted){disposed=false;updateDay();}});
+ window.addEventListener('pagehide',()=>{disposed=true;stop();resetWorkers();clearTimeout(midnight);});
+ window.addEventListener('pageshow',e=>{if(e.persisted){disposed=false;if(renderer==='software')fallback();updateDay();}});
  if(init()){updateDay();sync()}else state()
 }
 if(typeof document!=='undefined')setupPrism();
-if(typeof module!=='undefined')module.exports={CINEX_PRISM,prismPalette,createPrismCPU};
+if(typeof module!=='undefined')module.exports={CINEX_PRISM,prismPalette,createPrismCPU,prismRenderWidth,lowerPrismWidth,createPrismPool};
 
