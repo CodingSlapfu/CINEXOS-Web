@@ -47,7 +47,7 @@
       <article class="card"><span class="tag qualified">Physical measurement</span><h3>60 FPS target</h3><p>FLOW 2.2 took wallpaper cadence from 4.16 to 30.00 FPS without reducing the measured 60 FPS video cadence. ALLSYNC later restored approximately 60 FPS at idle.</p></article>
       <article class="card"><span class="tag qualified">Creator field test</span><h3>1080p multimedia</h3><p>The creator reported smooth 1080p YouTube playback, responsive scrolling and quick loading on the Android baseline. Instrumented sustained playback testing remains open.</p></article>
       <article class="card"><span class="tag qualified">Approved hardware feedback</span><h3>Intelligent front panel</h3><p>A coordinated RGB Reactor, clock and temperature display. The approved controller returned automatically after one warm reboot without the factory controllers; broader persistence testing continues.</p></article>
-      <article class="card"><span class="tag experimental">In development</span><h3>Adaptive performance</h3><p>The objective is load-aware CPU/GPU control under a strict thermal ceiling. Android-specific clock and voltage changes require qualification.</p></article>
+      <article class="card"><span class="tag experimental">In development</span><h3>Adaptive performance</h3><p>Adaptive CPU/GPU ceilings respond to workload across four available Android profiles, with a 68°C qualification limit. Further clock and voltage changes require qualification.</p></article>
     </div>
   </section>
   <section id="reactor" class="section reactor-section">
@@ -56,11 +56,11 @@
       <div class="reactor-stage" id="reactor-stage" data-state="base" aria-hidden="true"><div class="reactor-halo"></div><div class="reactor-ring outer"></div><div class="reactor-ring inner"></div><div class="reactor-core"></div><span class="stage-label">REACTOR / INTERACTIVE PREVIEW</span></div>
       <div class="reactor-panel">
         <fieldset><legend>Transformation state</legend>
-          <label><input type="radio" name="reactor" value="base" checked><span class="swatch white"></span><span><strong>BASE</strong><small>Pure white · 0.045–0.105 Hz</small></span></label>
-          <label><input type="radio" name="reactor" value="gold"><span class="swatch gold"></span><span><strong>SSJX1</strong><small>Animated gold · 0.24–0.58 Hz</small></span></label>
-          <label><input type="radio" name="reactor" value="lightning"><span class="swatch lightning"></span><span><strong>SSJX2</strong><small>Gold / white lightning · 0.32–0.78 Hz</small></span></label>
-          <label><input type="radio" name="reactor" value="god"><span class="swatch red"></span><span><strong>GOD</strong><small>Fiery red · 0.42–1.02 Hz</small></span></label>
-          <label><input type="radio" name="reactor" value="blue"><span class="swatch blue"></span><span><strong>SSJ GOD</strong><small>Divine blue / white lightning · 0.55–1.30 Hz</small></span></label>
+          <label><input type="radio" name="reactor" value="base" checked><span class="swatch white"></span><span><strong>BASE</strong><small>Pure white · 0.045–0.105 Hz</small><small>CPU 936 MHz · GPU 504 MHz cap</small></span></label>
+          <label><input type="radio" name="reactor" value="gold"><span class="swatch gold"></span><span><strong>SSJX1</strong><small>Animated gold · 0.24–0.58 Hz</small><small>CPU 1,200 MHz · GPU 504 MHz cap</small></span></label>
+          <label><input type="radio" name="reactor" value="lightning"><span class="swatch lightning"></span><span><strong>SSJX2</strong><small>Gold / white lightning · 0.32–0.78 Hz</small><small>CPU 1,320 MHz · GPU 576 MHz cap</small></span></label>
+          <label><input type="radio" name="reactor" value="god"><span class="swatch red"></span><span><strong>GOD</strong><small>Fiery red · 0.42–1.02 Hz</small><small>CPU 1,416 MHz · GPU 600 MHz cap</small></span></label>
+          <label><input type="radio" name="reactor" value="blue"><span class="swatch blue"></span><span><strong>SSJ GOD</strong><small>Divine blue / white lightning · 0.55–1.30 Hz</small><small>Target: CPU 1,512 MHz · GPU 600 MHz</small></span></label>
         </fieldset>
         <p class="note" id="reactor-status" aria-live="polite">BASE — calm white breathing.</p>
       </div>
@@ -80,11 +80,22 @@
         <div><span class="swatch red"></span><strong>GOD</strong><span>Fiery red. A concentrated high-intensity aura.</span></div>
         <div><span class="swatch blue"></span><strong>SSJ GOD</strong><span>Divine blue and white lightning. The highest approved visual form.</span></div>
       </div>
-      <p class="note">Visual forms reflect activity; the Android performance policy is qualified separately. No form implies an unverified overclock or voltage change.</p>
+      <div class="performance-table" id="allpower">
+        <h3>ALLPOWER · Transformation profiles</h3>
+        <p>Ultra Instinct gives each form a CPU and GPU ceiling. The controller moves between profiles as workload changes; dynamic frequency scaling remains active within each ceiling.</p>
+        <div class="table-scroll"><table><caption>H618 Android performance profiles and ALLSERENITY pulse signatures</caption><thead><tr><th scope="col">Form</th><th scope="col">CPU cap</th><th scope="col">GPU cap</th><th scope="col">Pulse</th><th scope="col">Purpose / qualification</th></tr></thead><tbody>
+          <tr><th scope="row">BASE</th><td><strong>936 MHz</strong></td><td>504 MHz</td><td>0.045–0.105 Hz</td><td>Idle and background efficiency. 59.99 FPS wallpaper in the earlier endurance test; 33.9% lower CPU ceiling than stock.</td></tr>
+          <tr><th scope="row">SSJX1</th><td><strong>1,200 MHz</strong></td><td>504 MHz</td><td>0.24–0.58 Hz</td><td>Additional CPU headroom for light interaction. Earlier idle wallpaper test delivered 60.00 FPS.</td></tr>
+          <tr><th scope="row">SSJX2</th><td><strong>1,320 MHz</strong></td><td>576 MHz</td><td>0.32–0.78 Hz</td><td>Balanced CPU and GPU headroom for sustained activity; reached during native workload qualification.</td></tr>
+          <tr><th scope="row">GOD</th><td><strong>1,416 MHz</strong></td><td>600 MHz</td><td>0.42–1.02 Hz</td><td>Highest available stock Android clock ceilings for demanding workloads; reached during ALLACTIVATION.</td></tr>
+          <tr><th scope="row">SSJ GOD</th><td><strong>1,512 MHz</strong> <span class="tag experimental">Target</span></td><td>600 MHz</td><td>0.55–1.30 Hz</td><td>Next performance tier. The 1,512 MHz CPU clock was qualified under Linux; Android integration is still required.</td></tr>
+        </tbody></table></div>
+        <p class="note">BASE through GOD were observed during the earlier ALLPATIENCE physical activation, with all 12 stability samples passing and peak temperature 61.30°C. The 68°C qualification ceiling applies across the profile hierarchy. These are adaptive limits, not guaranteed instantaneous clocks or FPS.</p>
+      </div>
     </div>
     <div class="grid philosophy-grid">
       <article class="card"><span class="tag qualified">Physical visual baseline</span><h3>ALLSERENITY</h3><p>The Reactor is designed to keep its own processing overhead low. Earlier physical qualification cut combined controller CPU use from 9.77% to 1.94% while preserving animation cadence.</p></article>
-      <article class="card"><span class="tag experimental">ALLSILICON · In development</span><h3>Ultra Instinct</h3><p>The objective: anticipate demand, respond to workload and retreat when the silicon needs relief. Earlier Linux work tested launch-aware and thermal-aware scheduling. PURE extends that direction under a 68°C qualification ceiling; Android DVFS and undervolting remain in development.</p></article>
+      <article class="card"><span class="tag experimental">ALLSILICON · In development</span><h3>Ultra Instinct</h3><p>Anticipate demand, respond to workload and retreat when the silicon needs relief. The native Android controller demonstrated load-driven transitions through BASE, SSJX1, SSJX2 and GOD. Further Android DVFS and undervolting remain in development.</p></article>
       <article class="card"><span class="tag qualified">Owner-tested experience</span><h3>ALLUNITY</h3><p>One integrated desktop, not a collection of disconnected modifications. Native drivers, curated apps, keyboard-and-mouse workflow, the seasonal shader and Reactor share a consistent visual and operational baseline.</p></article>
       <article class="card"><span class="tag qualified">Visual engineering</span><h3>ALLPRISM</h3><p>The desktop renders seasonal palettes, ribbons, particles and light from the original CINEX shader. Motion modes reduce rendering demand; this website adapts the same shader up to full HD. Sustained ≈60 FPS after reboot is the OS qualification target.</p></article>
       <article class="card"><span class="tag experimental">Recovery engineering</span><h3>ALLIMMORTAL</h3><p>Every transformation needs a way back. Verified checkpoints, signed APK recovery copies and rollback preserve approved components. ALLETERNAL and ALLLOCK restored the Reactor through an earlier warm reboot; further persistence tests remain open.</p></article>
