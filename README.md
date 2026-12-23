@@ -10,3 +10,7 @@ No unsigned lab ROMs are available to download. See the engineering status and h
 ## CINEX Quantum typography
 
 ALLTYPOGRAPHY completes the recovered original CINEX geometric lettering concept into three real local webfont weights: Light (300), Regular (400) and Medium (500). The three WOFF2 files in `assets/fonts/` are the same family delivered with the CINEX PURE font integration candidate; each covers 315 codepoints (including printable ASCII and Latin-1), with equal digit advances and native-font fallback for other characters. Display text, navigation, controls and measured-value labels use Quantum; body copy and detailed technical tables retain the platform UI font for readability at small sizes. No external font requests or protected OS font changes. This website font qualification does not establish physical Android APK deployment.
+
+## December 23 engineering checkpoint
+
+The public engineering log records physical original Reactor recovery, the rejected independent watchdog trial, the external microSD boot-media inventory and source-level factory storage selection. The Android Quantum font trial was rolled back after measured frame-pacing regressions; the approved web fonts and actual shader presentation are unchanged. No new public installable firmware is offered.
