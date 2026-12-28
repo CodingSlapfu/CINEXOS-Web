@@ -1,16 +1,13 @@
-# CINEX PURE — official showcase
-Static website for the Android-based evolution of CINEX OS. The current main page presents measured development milestones and clearly separates physical baselines, emulation, host tests and source-model results. The historical Aurora Edition site is under `legacy/`; its original asset remains intact.
+# CINEX OS
 
-Preview locally: `python3 -m http.server 8000` then open http://localhost:8000/. No framework, package install, network telemetry, firmware download or background request is required. Existing GitHub Pages hosting is retained. The hero uses the recovered actual ALLPHOENIX Aura GLSL geometry with the exact ALLPRISM palette replacement from the approved Android engineering record. Its WebGL port retains the 400 mesh columns, particles and color vectors, and scales beyond the original Android 800×450 surface. Browser presentation is not a device screenshot; the Canvas 2D fallback evaluates the original equations at up to 1920×1080 on desktop, with parallel software row workers, adaptive 20 FPS cap, and quality tiers for persistently slow processors. WebGL also renders at up to 1920×1080. Phones start at a smaller surface. A shader-derived still is retained only if neither renderer is available. The WebGL renderer limits animation to 30 FPS; both sleep when hidden/offscreen or motion is paused.
+Static Android edition showcase. Serve this directory as the website root or at the existing GitHub Pages project path. No production dependencies, tracking, external fonts or device connections. The orbit is a decorative canvas drawing. Motion follows the browser preference and stops when hidden or offscreen.
 
-Reduced motion uses the system preference, by default. Play motion explicitly opts in to animation for this browser, even if the system preference requests reduced motion; Pause motion stops both wallpaper and Reactor. The visible wallpaper status reports the current renderer and playback state. Animations pause outside the viewport or when the tab is hidden. The Reactor presentation is explicitly illustrative, not live telemetry; transformation labels and cadence ranges are based on approved visual checkpoints.
+## Check and preview
 
-No unsigned lab ROMs are available to download. See the engineering status and historical site for conditions and limitations.
+Run these commands from the checkout with Node 20 or newer.
 
-## CINEX Quantum typography
+- `node tests/build.cjs` checks script syntax, local active assets and fragment links, then copies the static site to a fresh temporary directory. No compilation is required for Pages.
+- `node tests/browser.cjs` requires Playwright on the Node module path and Chrome installed. It serves the real index at the project path on loopback, tests six widths and saves two ignored QA screenshots. These are website previews only.
+- Serve the checkout with a static server such as `python -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/ for manual review.
 
-ALLTYPOGRAPHY completes the recovered original CINEX geometric lettering concept into three real local webfont weights: Light (300), Regular (400) and Medium (500). The three WOFF2 files in `assets/fonts/` are the same family delivered with the CINEX PURE font integration candidate; each covers 315 codepoints (including printable ASCII and Latin-1), with equal digit advances and native-font fallback for other characters. Display text, navigation, controls and measured-value labels use Quantum; body copy and detailed technical tables retain the platform UI font for readability at small sizes. No external font requests or protected OS font changes. This website font qualification does not establish physical Android APK deployment.
-
-## December 23 engineering checkpoint
-
-The public engineering log records physical original Reactor recovery, the rejected independent watchdog trial, the external microSD boot-media inventory and source-level factory storage selection. The Android Quantum font trial was rolled back after measured frame-pacing regressions; the approved web fonts and actual shader presentation are unchanged. No new public installable firmware is offered.
+Previous section links resolve to relevant current content. The old archive URL forwards to release status. See [the media handoff](media/README.md) before enabling captures or publishing.

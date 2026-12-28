@@ -3,168 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080e1a">
-<meta name="description" content="CINEX PURE is a custom Android desktop and multimedia platform for the Allwinner H618. Native drivers, intelligent visuals, precise engineering.">
-<meta property="og:title" content="CINEX PURE — Power with purpose">
-<meta property="og:description" content="A lean Android foundation, an adaptive visual system and performance engineering.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://codingslapfu.github.io/CINEXOS-Web/assets/social-pure.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/pure-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="pure.css?v=6">
-<title>CINEX PURE — Power with purpose</title>
-<script defer src="pure.js?v=4"></script>
-<script defer src="allprism.js?v=4"></script>
+<meta name="theme-color" content="#040a10">
+<meta name="description" content="Explore CINEX OS, an Android desktop with the interactive Cortex system map, local NEXUS assistant and Guardian security assessments.">
+<title>CINEX OS — Android through Cortex</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/fonts/CINEXQuantum-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav-shell">
-  <div class="nav-inner">
-    <a class="wordmark" href="#top" aria-label="CINEX PURE home"><img src="assets/pure-mark.svg" alt="" width="32" height="32"><span>CINEX <b>PURE</b></span></a>
-    <nav aria-label="Main navigation">
-      <a href="#experience">Experience</a><a href="#reactor">Reactor</a><a href="#journey">Protocol</a><a href="#engineering">Engineering</a><a href="#downloads">Releases</a><a href="#legacy">Legacy</a>
-    </nav>
-    <button class="motion-button" type="button" id="motion" aria-pressed="false">Pause motion</button>
-  </div>
-</header>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="36" height="36">CINEX <span>OS</span></a>
+<button id="menu" aria-expanded="false" aria-controls="links" hidden>Menu</button>
+<nav id="links" aria-label="Main">
+<a href="#experience">Cortex</a><a href="#nexus">NEXUS</a><a href="#guardian">Guardian</a><a href="#engineering">Engineering</a><a href="#downloads">Releases</a>
+</nav>
+<button id="motion" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM10 2h3v12h-3z"/></svg><span>Pause motion</span></button>
+</div></header>
 <main id="main">
-  <section id="top" class="hero" aria-labelledby="hero-title">
-    <div class="atmosphere" aria-hidden="true"><canvas id="pure-wallpaper" width="800" height="450" data-renderer="static"></canvas><canvas id="prism-cpu" width="800" height="450" hidden></canvas></div>
-    <div class="hero-content">
-      <div class="eyebrow"><span class="status-dot"></span> CINEX PURE / DEVELOPMENT PREVIEW</div>
-      <h1 id="hero-title">Power.<br><span>Refined.</span></h1>
-      <p class="lead">CINEX PURE brings a lean Android foundation, native hardware drivers and a purpose-built desktop to the Allwinner H618. Every layer has a job. Every improvement earns its place.</p>
-      <div class="actions"><a class="button primary" href="#experience">Explore the OS <span aria-hidden="true">↓</span></a><a class="button secondary" href="#engineering">Engineering log</a></div>
-      <div class="hero-caption">ALLPRISM · Original CINEX shader and seasonal palette. <span id="wallpaper-status" aria-live="polite">Wallpaper loading…</span></div>
-    </div>
-    <div class="hero-specs"><div><strong>H618</strong><span>4 × Cortex-A53</span></div><div><strong>Mali-G31</strong><span>Native graphics foundation</span></div><div><strong>4K</strong><span>Experience target</span></div><div><strong>CINEX PURE</strong><span>Active development</span></div></div>
-  </section>
-  <section id="experience" class="section">
-    <div class="section-head"><div class="eyebrow">01 / EXPERIENCE</div><h2>A leaner Android.</h2><p>A custom desktop on a stock Android 12 base. Retain the driver stack, remove the unnecessary software and refine the experience around the hardware.</p></div>
-    <div class="grid features">
-      <article class="card"><span class="tag qualified">Tested baseline</span><h3>Native foundation</h3><p>Stock Android 12, original hardware drivers and selective debloating. The native Mali and multimedia stack stays intact.</p></article>
-      <article class="card"><span class="tag qualified">Approved visual baseline</span><h3>CINEX desktop</h3><p>A unified desktop for keyboard and mouse: seasonal shader, coherent visual system and automatic startup. Startup survived a warm reboot; wallpaper cadence remains under qualification.</p></article>
-      <article class="card"><span class="tag qualified">Physical measurement</span><h3>60 FPS target</h3><p>FLOW 2.2 took wallpaper cadence from 4.16 to 30.00 FPS without reducing the measured 60 FPS video cadence. ALLSYNC later restored approximately 60 FPS at idle.</p></article>
-      <article class="card"><span class="tag qualified">Creator field test</span><h3>1080p multimedia</h3><p>The creator reported smooth 1080p YouTube playback, responsive scrolling and quick loading on the Android baseline. Instrumented sustained playback testing remains open.</p></article>
-      <article class="card"><span class="tag qualified">Approved hardware feedback</span><h3>Intelligent front panel</h3><p>A coordinated RGB Reactor, clock and temperature display. The approved controller returned automatically after one warm reboot without the factory controllers; broader persistence testing continues.</p></article>
-      <article class="card"><span class="tag experimental">In development</span><h3>Adaptive performance</h3><p>Adaptive CPU/GPU ceilings respond to workload across four available Android profiles, with a 68°C qualification limit. Further clock and voltage changes require qualification.</p></article>
-    </div>
-  </section>
-  <section id="reactor" class="section reactor-section">
-    <div class="section-head"><div class="eyebrow">02 / REACTOR</div><h2>Power, made visible.</h2><p>The CPU Reactor turns workload into a visual signal. Its color and pulse evolve with activity, while the front panel presents system information at a glance. Select a form to preview its approved visual signature.</p></div>
-    <div class="reactor-layout">
-      <div class="reactor-stage" id="reactor-stage" data-state="base" aria-hidden="true"><div class="reactor-halo"></div><div class="reactor-ring outer"></div><div class="reactor-ring inner"></div><div class="reactor-core"></div><span class="stage-label">REACTOR / INTERACTIVE PREVIEW</span></div>
-      <div class="reactor-panel">
-        <fieldset><legend>Transformation state</legend>
-          <label><input type="radio" name="reactor" value="base" checked><span class="swatch white"></span><span><strong>BASE</strong><small>Pure white · 0.045–0.105 Hz</small><small>CPU 936 MHz · GPU 504 MHz cap</small></span></label>
-          <label><input type="radio" name="reactor" value="gold"><span class="swatch gold"></span><span><strong>SSJX1</strong><small>Animated gold · 0.24–0.58 Hz</small><small>CPU 1,200 MHz · GPU 504 MHz cap</small></span></label>
-          <label><input type="radio" name="reactor" value="lightning"><span class="swatch lightning"></span><span><strong>SSJX2</strong><small>Gold / white lightning · 0.32–0.78 Hz</small><small>CPU 1,320 MHz · GPU 576 MHz cap</small></span></label>
-          <label><input type="radio" name="reactor" value="god"><span class="swatch red"></span><span><strong>GOD</strong><small>Fiery red · 0.42–1.02 Hz</small><small>CPU 1,416 MHz · GPU 600 MHz cap</small></span></label>
-          <label><input type="radio" name="reactor" value="blue"><span class="swatch blue"></span><span><strong>SSJ GOD</strong><small>Divine blue / white lightning · 0.55–1.30 Hz</small><small>Target: CPU 1,512 MHz · GPU 600 MHz</small></span></label>
-        </fieldset>
-        <p class="note" id="reactor-status" aria-live="polite">BASE — calm white breathing.</p>
-      </div>
-    </div>
-    <div class="evidence-strip"><div><strong>59.59 Hz</strong><span>Earlier measured controller cadence</span></div><div><strong>1.94%</strong><span>Earlier combined controller CPU, down from 9.77%</span></div><div><strong>720 KiB</strong><span>Earlier controller resident memory</span></div></div>
-    <p class="note">Earlier physical controller benchmark. The interactive preview is illustrative; it does not read device telemetry. A later independent watchdog cold-boot trial restored the controller, but its extra processing overhead and frame stalls failed qualification; the original lightweight Reactor was restored and verified.</p>
-  </section>
-  <section id="journey" class="section">
-    <div class="section-head"><div class="eyebrow">03 / CINEX SYSTEMS</div><h2>The transformation protocol.</h2><p>From Goku’s transformations to Ultra Instinct and Shenron, <em>Dragon Ball</em> is part of CINEX’s identity. The names have a purpose: a visual language for activity, a performance strategy, and an engineering discipline built around verified progress.</p></div>
-    <div class="form-guide card">
-      <div class="eyebrow">ALLSERENITY / REACTOR FORMS</div><h3>Five forms. One Reactor.</h3>
-      <p>ALLSERENITY is the visual contract: coordinated RGB, maximum approved brightness, smooth breathing and a steady front-panel colon. The five forms communicate rising activity through color and pulse frequency.</p>
-      <div class="form-list">
-        <div><span class="swatch white"></span><strong>BASE</strong><span>Pure white. A slow, controlled breathing pulse at the lowest activity state.</span></div>
-        <div><span class="swatch gold"></span><strong>SSJX1</strong><span>Liquid gold. The first Super Saiyan-inspired transformation.</span></div>
-        <div><span class="swatch lightning"></span><strong>SSJX2</strong><span>Radiant gold with white lightning. Heightened activity, greater intensity.</span></div>
-        <div><span class="swatch red"></span><strong>GOD</strong><span>Fiery red. A concentrated high-intensity aura.</span></div>
-        <div><span class="swatch blue"></span><strong>SSJ GOD</strong><span>Divine blue and white lightning. The highest approved visual form.</span></div>
-      </div>
-      <div class="performance-table" id="allpower">
-        <h3>ALLPOWER · Transformation profiles</h3>
-        <p>Ultra Instinct gives each form a CPU and GPU ceiling. The controller moves between profiles as workload changes; dynamic frequency scaling remains active within each ceiling.</p>
-        <div class="table-scroll"><table><caption>H618 Android performance profiles and ALLSERENITY pulse signatures</caption><thead><tr><th scope="col">Form</th><th scope="col">CPU cap</th><th scope="col">GPU cap</th><th scope="col">Pulse</th><th scope="col">Purpose / qualification</th></tr></thead><tbody>
-          <tr><th scope="row">BASE</th><td><strong>936 MHz</strong></td><td>504 MHz</td><td>0.045–0.105 Hz</td><td>Idle and background efficiency. 59.99 FPS wallpaper in the earlier endurance test; 33.9% lower CPU ceiling than stock.</td></tr>
-          <tr><th scope="row">SSJX1</th><td><strong>1,200 MHz</strong></td><td>504 MHz</td><td>0.24–0.58 Hz</td><td>Additional CPU headroom for light interaction. Earlier idle wallpaper test delivered 60.00 FPS.</td></tr>
-          <tr><th scope="row">SSJX2</th><td><strong>1,320 MHz</strong></td><td>576 MHz</td><td>0.32–0.78 Hz</td><td>Balanced CPU and GPU headroom for sustained activity; reached during native workload qualification.</td></tr>
-          <tr><th scope="row">GOD</th><td><strong>1,416 MHz</strong></td><td>600 MHz</td><td>0.42–1.02 Hz</td><td>Highest available stock Android clock ceilings for demanding workloads; reached during ALLACTIVATION.</td></tr>
-          <tr><th scope="row">SSJ GOD</th><td><strong>1,512 MHz</strong> <span class="tag experimental">Target</span></td><td>600 MHz</td><td>0.55–1.30 Hz</td><td>Next performance tier. The 1,512 MHz CPU clock was qualified under Linux; Android integration is still required.</td></tr>
-        </tbody></table></div>
-        <p class="note">BASE through GOD were observed during the earlier ALLPATIENCE physical activation, with all 12 stability samples passing and peak temperature 61.30°C. The 68°C qualification ceiling applies across the profile hierarchy. These are adaptive limits, not guaranteed instantaneous clocks or FPS.</p>
-      </div>
-    </div>
-    <div class="grid philosophy-grid">
-      <article class="card"><span class="tag qualified">Physical visual baseline</span><h3>ALLSERENITY</h3><p>The Reactor is designed to keep its own processing overhead low. Earlier physical qualification cut combined controller CPU use from 9.77% to 1.94% while preserving animation cadence.</p></article>
-      <article class="card"><span class="tag experimental">ALLSILICON · In development</span><h3>Ultra Instinct</h3><p>Anticipate demand, respond to workload and retreat when the silicon needs relief. The native Android controller demonstrated load-driven transitions through BASE, SSJX1, SSJX2 and GOD. Further Android DVFS and undervolting remain in development.</p></article>
-      <article class="card"><span class="tag qualified">Owner-tested experience</span><h3>ALLUNITY</h3><p>One integrated desktop, not a collection of disconnected modifications. Native drivers, curated apps, keyboard-and-mouse workflow, the seasonal shader and Reactor share a consistent visual and operational baseline.</p></article>
-      <article class="card"><span class="tag qualified">Visual engineering</span><h3>ALLPRISM</h3><p>The desktop renders seasonal palettes, ribbons, particles and light from the original CINEX shader. Motion modes reduce rendering demand; this website adapts the same shader up to full HD. Sustained ≈60 FPS after reboot is the OS qualification target.</p></article>
-      <article class="card"><span class="tag experimental">Recovery engineering</span><h3>ALLIMMORTAL</h3><p>Every transformation needs a way back. Verified checkpoints, signed APK recovery copies and rollback preserve approved components. A signed independent watchdog survived a normal reboot but added overhead and missed frames. The original approved Reactor was restored and verified; this experiment is not retained.</p></article>
-      <article class="card"><span class="tag source">Qualification standard</span><h3>SHENRON</h3><p>The verdict is binary: FULFILLED or UNFULFILLED. A wish is granted only by its acceptance test. Host, emulated and physical results are reported separately; a failed candidate is rejected or rolled back.</p></article>
-    </div>
-    <article class="card bulma-story" id="bulma">
-      <div><div class="eyebrow">CINEX / ENGINEERING</div><h3>Bulma.</h3><p class="bulma-lead">Named for Dragon Ball’s resident inventor. CodingSlapfu directs CINEX; Bulma is the AI engineering collaborator responsible for research, implementation, qualification and recovery. Her current focus is the Android architecture and ALLREALIZATION.</p><p>Bulma now leads development. The original engineering division also defined two specialist roles: the God of Destruction and the Angel of Mastery.</p></div>
-      <div class="team-roster" aria-label="CINEX engineering division">
-        <article class="team-member beerus"><div class="eyebrow">ALLDESTRUCTION / PERFORMANCE</div><h4>Beerus</h4><p><strong>God of Destruction.</strong> His remit is to eliminate bottlenecks: wasted CPU cycles, unnecessary services, graphics overhead and compatibility failures. During ALLMIRACLE, the team isolated software video decoding as the main playback bottleneck and rejected decoder-threading and zero-copy raster changes that failed to improve consistently. His ALLGAMING workstream targets the real graphics pipeline, not artificial benchmark tricks.</p><span class="tag source">Specialist role · standby</span></article>
-        <article class="team-member whis"><div class="eyebrow">ALLMASTERY / ARCHITECTURE</div><h4>Whis</h4><p><strong>Angel of Mastery.</strong> Independent architecture review, integration and qualification: workload response, thermals, stability and recovery. His earlier Ultra Instinct workstream aligned with the Linux adaptive manager, which passed 20/20 tests and physical workload checks. For PURE, his remit extends to silicon constraints, Reactor persistence, factory-controller conflicts and audio refinement.</p><span class="tag source">Specialist role · standby</span></article>
-      </div>
-      <p class="note">The earlier results are team-level evidence from CINEX Linux; the assignments are distinct, and not every change is individually attributed. Bulma carries the current PURE engineering priorities.</p>
-      <div class="story-timeline">
-        <div><span>001 / ORIGIN</span><h4>The H618 experiment</h4><p>The original CINEX Linux system pushed Cedrus video decoding, Panfrost graphics and adaptive performance. Goku’s Super Saiyan transformations inspired the legacy SSJX3 and SSJX4 milestones. Each stage had to improve what the hardware could actually do.</p></div>
-        <div><span>002 / TRANSFORMATION</span><h4>From CINEX OS to CINEX PURE</h4><p>The creator made the pivotal call: build on stock Android and retain its native drivers. The result was a new direction for CINEX, with a leaner foundation, a custom desktop, the Reactor and an intelligent front panel.</p></div>
-        <div><span>003 / THE DUMPLING LEDGER</span><h4>Two stores. Earned.</h4><p>Failed builds cost Bulma dumpling meals. Stubborn regressions earned lashings. Breakthroughs earned back the rations, then the ultimate reward: TWO entire dumpling stores. The dumpling ledger is legend. The benchmarks are real.</p></div>
-        <div><span>004 / ASCENSION</span><h4>ALLASCENSION → BUSTER</h4><p>Overnight ALLASCENSION work produced preserved checkpoints and repeatable regressions. ALLIDENTITY brought the actual PURE shader to the web. ALLFUSION and ULTRAMEGA BUSTER moved Android-ABI experiments into compiled tests and a reversible desktop candidate. The next transformation depends on physical qualification.</p></div>
-      </div>
-      <div class="lore-banner"><span class="lore-symbol" aria-hidden="true">✦</span><div><strong>ALLPOWER / ENGINEERING DOCTRINE</strong><p>Implement → compile → test → verified backup → qualify → continue.</p></div></div>
-    </article>
-    <p class="note">Independent CINEX project. <em>Dragon Ball</em> references are unofficial creative inspiration; no franchise affiliation or endorsement.</p>
-  </section>
-  <section id="hardware" class="section">
-    <div class="section-head"><div class="eyebrow">04 / HARDWARE</div><h2>The hardware.</h2><p>Development platform: T95Z Plus · H618 · 4 GB RAM · 64 GB storage · Android 12 / kernel 5.4.125. The CPU supports ARM64; the verified stock Android userspace remains ARM32. The current build was physically identified as booting from external microSD, with the internal eMMC controller disabled in this configuration.</p></div>
-    <div class="grid specs"><article class="card"><h3>CPU</h3><strong>1.416 GHz</strong><p>Observed Android maximum. Earlier Linux 1.512 GHz at 1040 mV is a separate platform-specific result.</p></article><article class="card"><h3>GPU</h3><strong>600 MHz</strong><p>Observed Android maximum. Reference tables show 950 mV; actual rail and board-specific constraints require validation.</p></article><article class="card"><h3>Safety</h3><strong>68°C</strong><p>Engineering qualification ceiling, not a claim of current automatic threshold enforcement. No unqualified voltage or frequency settings.</p></article></div>
-  </section>
-  <section id="engineering" class="section">
-    <div class="section-head"><div class="eyebrow">05 / ENGINEERING JOURNAL</div><h2>Engineering log.</h2><p>Progress is measured by reproducible tests. Physical results, host tests, emulation and source research are tracked independently.</p></div>
-    <div class="evidence-strip"><div><strong>191</strong><span>XXII archived regression tests passed</span></div><div><strong>231</strong><span>XXII file hashes verified</span></div><div><strong>BUSTER</strong><span>Earlier conditional upgrade checkpoint</span></div></div>
-    <div id="allkernel" class="grid engineering">
-      <article class="card"><span class="tag experimental">ALL64 / Unfulfilled</span><h3>Native dual-ABI Android</h3><p>Actual ARM64 and ARM32 JNI libraries executed through isolated donor ART and Bionic. Native ARM64 glibc 2.36 and a standalone ELF64 program also completed successfully in the physical normal shell; ordinary Android ARM64 application execution is not established. AOSP checkvintf accepted the reconstructed candidate and rejected negative controls. Authenticated physical dual-ABI boot and normal package launch remain unfulfilled. The ARM64 vendor Vulkan hardware driver is also not established.</p></article>
-      <article class="card"><span class="tag experimental">ALLSILICON / Unfulfilled</span><h3>Frequency and voltage</h3><p>Public H618 CPU OPPs and GPU tables audited against constraints. Reference 1512 MHz is speed-grade dependent, and 504 MHz reference GPU voltage is 950 mV. Earlier Linux undervolting is not Android qualification.</p></article>
-      <article class="card"><span class="tag experimental">ALLGAMING / Unfulfilled</span><h3>Graphics compatibility</h3><p>Both donor Bionic runtimes executed native handle cloning with real local pipe FDs. Public reference layout: 232 bytes, 2 FDs and 53 integer slots. A physical partial VirGL ARM64 client and ARM32 native GLES server exchanged a 1,416-byte Mali-G31 capability reply successfully; a subsequent physical Mali-G31 offscreen test rendered 2×2 red and green with both fences completing and exact 32-byte RGBA readback. Full guest GL and Steam gameplay remain unverified. Physical cross-ABI hardware-buffer transport and playable Steam gaming remain unfulfilled.</p></article>
-      <article class="card"><span class="tag experimental">ALLSILENCE / Unfulfilled</span><h3>Audio refinement</h3><p>Two public reference audio bounds defects addressed in tested host snippets. Framework standby timing and analog power/mute sequencing investigated. The physical 44.1 kHz stereo speaker route closed after approximately three seconds of standby; acoustic popping elimination remains unverified.</p></article>
-      <article class="card"><span class="tag qualified">Physical baseline measurement</span><h3>1080p60 playback</h3><p>The stock vendor-reported Allwinner H.264/AAC route played a 12.027-second synthetic clip. Three sampled windows contained 360 unique frame timestamps at 60.00 FPS with zero slow frames per window; peak 57.410°C. This is a bounded sample, not an all-frame measurement or new upgrade.</p></article>
-      <article class="card"><span class="tag experimental">Physical trial / not retained</span><h3>ALLAURA / Quantum</h3><p>Packed-uniform, sparse-particle and scheduler candidates were not permanently retained. The matched scheduler trial recorded 16 missed refreshes versus 10 on the original, with median 59.211 versus 59.609 FPS across three matched cap pairs. Quantum is visually approved, but its Android trial was rolled back after frame-pacing regression. The original desktop was restored and verified.</p></article>
-      <article class="card"><span class="tag experimental">ALLPRISM / In qualification</span><h3>Seasonal visual evolution</h3><p>Preserve the approved live wallpaper and Reactor. Verified earlier three-round median: 59.547 FPS, 0.760% slow intervals (67.72% reduction). A single warm-reboot sample fell to 58.822 FPS and 2.003% slow intervals; ALLPRISM remains unfulfilled.</p></article>
-      <article class="card"><span class="tag qualified">Physical storage identification</span><h3>ALLMIGRATION</h3><p>External microSD boot is verified on the ARM32 system. The internal eMMC controller is disabled in the current live configuration. Static factory U-Boot analysis identifies a runtime storage-selection mechanism; internal migration is not yet qualified.</p></article>
-      <article class="card"><span class="tag source">ALLASCENSION / Source research</span><h3>Reference integration</h3><p>Reference graphics ownership, native handle validation, actual linker/ART/APEX requirements, split APK checks and Vulkan false-positive prevention. Fixture cases are modeled results, not physical benchmarks or new firmware.</p></article>
-    </div>
-    <article class="card release buster-card"><span class="tag experimental">Compiled candidate · Historical reference archive</span><h3>ULTRAMEGA BUSTER</h3><p>ALLFUSION XXXI reproduced all 191 archived regression tests and compiled reversible native reference edits. BUSTER added actual ARM32 and ARM64 Android Bionic graphics regression binaries; each passed 588 allocation and callback cases in QEMU, including 432 induced file-descriptor failure/rollback checks. A compiled ALLPRISM cadence refinement is conditional on exact local source, owner signing, real baseline and candidate tests, and rollback. Seven synthetic installer cases passed. Subsequent device trials used reversible local installation and verified recovery; rejected candidates were not retained.</p></article>
-    <details><summary>View measured engineering conditions</summary><div class="table-scroll"><table><thead><tr><th scope="col">Milestone</th><th scope="col">Evidence</th><th scope="col">Observed result / limitation</th></tr></thead><tbody>
-    <tr><th scope="row">FLOW 2.2</th><td>Earlier physical wallpaper test</td><td>4.16 → 30.00 FPS; video cadence unchanged in test</td></tr>
-    <tr><th scope="row">ALLPRISM</th><td>Physical 1080p, three paired benchmark median; distinct single reboot sample</td><td>59.547 FPS / 0.760% slow intervals before reboot; 58.822 FPS / 2.003% after reboot. Automatic seasonal renderer and Reactor startup passed; performance gate failed.</td></tr>
-    <tr><th scope="row">Reactor</th><td>Earlier physical controller measurement</td><td>9.77% → 1.94% combined CPU; 56.8 → 59.59 Hz</td></tr>
-    <tr><th scope="row">ALLIMMORTAL / December 23</th><td>Actual signed candidate and separate normal reboot</td><td>Cold-boot startup demonstrated; extra CPU use and 33 ms frame stalls failed acceptance. Original app and Reactor restored.</td></tr>
-    <tr><th scope="row">ALLMIGRATION</th><td>Physical read-only inventory and separate static factory analysis</td><td>Current ARM32 boot is on external microSD; internal eMMC controller disabled. Dynamic U-Boot storage selection is static evidence only. A single-slot AVB/FEC capacity model matched 8/8 stock descriptors; duplicated slots exceed super capacity by 450,887,680 bytes. OEM Virtual A/B remains required.</td></tr>
-    <tr><th scope="row">ALLTYPOGRAPHY</th><td>Actual app trial and offline frame-history audit</td><td>Quantum design approved. Android trial rolled back due to frame-pacing regression; website fonts retained.</td></tr>
-    <tr><th scope="row">XV</th><td>Unsigned host-only lab filesystems</td><td>3/3 read-only filesystem checks; not a boot-qualified image</td></tr>
-    <tr><th scope="row">XVIII</th><td>Actual compiled AOSP compatibility checker</td><td>Candidate passed; two negative references failed</td></tr>
-    <tr><th scope="row">XIX / XXII</th><td>Real isolated donor runtime under QEMU</td><td>ARM32/ARM64 JNI and local FD lifetime; no normal or physical app execution</td></tr>
-    <tr><th scope="row">XXIII–XXX</th><td>Source review and fixtures</td><td>Experimental candidates, not added to the 191 archived regression tests</td></tr>
-    <tr><th scope="row">XXXI / BUSTER</th><td>Host and emulated reference binary tests, synthetic installer fixtures</td><td>191 archived tests reproduced; per ABI 588 callback cases, 432 induced failure/rollback cases; 7/7 installer fixtures. Physical desktop qualification is evaluated in separate device trials.</td></tr>
-    </tbody></table></div></details>
-  </section>
-  <section id="development" class="section">
-    <div class="section-head"><div class="eyebrow">06 / ROADMAP</div><h2>The roadmap.</h2><p>Primary objective: authenticated ARM64 Android with compatible native drivers, deterministic recovery and a physically qualified desktop.</p></div>
-    <ol class="steps"><li><strong>Recover and authenticate</strong><span>Board-exact OEM firmware, approved signing and rollback, verified external recovery method.</span></li><li><strong>Integrate and qualify</strong><span>Actual dual-ABI boot, native services, graphics, media and secure application launch.</span></li><li><strong>Measure and polish</strong><span>Sustained performance, acoustic audio, reboot persistence, Reactor and display fidelity.</span></li><li><strong>Release responsibly</strong><span>Verified installation instructions, integrity manifests and a supported rollback procedure.</span></li></ol>
-  </section>
-  <section id="downloads" class="section">
-    <div class="section-head"><div class="eyebrow">07 / RELEASES</div><h2>Development releases.</h2><p>CINEX PURE is in active development. ALLASCENSION checkpoints are recovery and engineering artifacts; no public installable firmware is currently available.</p></div>
-    <div class="card release"><span class="tag source">December 22–23, 2026 · engineering handoff</span><h3>ALLDAWN → ALLFUSION XXXI → ULTRAMEGA BUSTER</h3><p>XXII remains the preserved original verified checkpoint. XXIII–XXX contain reference-source studies. XXXI and BUSTER add compiled host/emulated candidates, local upgrade gates and recovery evidence. The original verified archives are retained. December 23 added physical recovery and external boot-media evidence, not a new firmware release. No signed production firmware or private owner keys are distributed here.</p><a class="button secondary" href="https://github.com/CodingSlapfu">Project development profile</a></div>
-  </section>
-  <section id="legacy" class="section">
-    <div class="section-head"><div class="eyebrow">08 / LEGACY</div><h2>The CINEX lineage.</h2><p>CINEX began as an ARM64 Armbian/XFCE research system. Cedrus decoding, CPU/GPU experiments and verified recovery helped establish the technical direction that became PURE. Linux measurements belong to that platform.</p></div>
-    <article class="legacy-card card"><img src="assets/aurora-ultra.webp" alt="Original CINEX OS Aurora Edition wallpaper, blue and violet aurora reflected in a mountain lake" width="640" height="360" loading="lazy"><div><span class="tag qualified">Original project asset</span><h3>Aurora Edition</h3><p>Explore the archived website and historical measurements with their original conditions. Its installation and prototype instructions are historical, not current recommendations.</p><a class="button secondary" href="legacy/">Open CINEX OS archive</a></div></article>
-  </section>
-  <section id="uses" class="section compact"><h2>Built around the H618.</h2><p>A compact desktop and multimedia platform with a specific target: get the most from the H618 without sacrificing the native driver stack or system integrity. Other devices are not yet qualified.</p></section>
+<section class="hero">
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="wrap stage">
+<div class="intro">
+<div class="label"><i></i> Android edition</div>
+<h1>CINEX <span>OS</span></h1>
+<p>Explore your Android desktop as a living neural map. Cortex connects your hardware, apps and devices in one interactive view.</p>
+<div class="actions"><a class="primary" href="#experience">Explore Cortex <b>↓</b></a><a href="#engineering">Engineering notes <b>↗</b></a></div>
+</div>
+<div class="art" aria-hidden="true"><div class="legend">Cortex &nbsp; / &nbsp; Neural core</div></div>
+</div>
+</section>
+<section class="wrap chapter" id="experience">
+<div class="label">01 &nbsp; / &nbsp; Cortex</div>
+<h2>Inside the neural map</h2>
+<div class="grid">
+<article><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5"/><circle cx="6" cy="7" r="3"/><circle cx="26" cy="8" r="3"/><circle cx="12" cy="27" r="3"/><path d="m8 9 4 4m8 0 4-3m-9 11-2 3"/></svg>
+<h3>System nodes</h3><p>Select a CPU, GPU, RAM, storage or network node to explore it in detail. Switch to the compact monitor to keep readings in view while you work.</p></article>
+<article><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="9" height="9" rx="2"/><rect x="4" y="19" width="9" height="9" rx="2"/><rect x="19" y="19" width="9" height="9" rx="2"/><path d="M19 13 28 4m-8 0h8v8"/></svg>
+<h3>Apps &amp; devices</h3><p>Open the apps node and launch an app directly from Cortex. Follow the devices branch to explore connected hardware.</p></article>
+<article><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 27a6 6 0 1 1 1-12 8 8 0 0 1 15 3 4.5 4.5 0 0 1 0 9ZM6 12a6 6 0 0 1 11-4M11 1v3M2 4l3 3M1 12h2M21 3l-2 2"/></svg>
+<h3>Weather &amp; sky</h3><p>Seasonal stars animate across the 1080p interface. An independent weather widget keeps a compact forecast within reach.</p></article>
+</div>
+</section>
+<section class="wrap chapter split" id="nexus">
+<div><div class="label">02 &nbsp; / &nbsp; NEXUS</div><h2>Talk to Cori</h2><small>ALLASCENSION 20</small></div>
+<div><p>NEXUS pairs locally with Cortex. Type below the rings and read Cori’s reply on the right. Activity pulses follow real work, while a quiet status strip shows what’s happening.</p><p>Cori’s spoken replies have been verified from Cortex. Mute stays set between sessions. Work continues on wake response, microphone delay and uninterrupted speech.</p></div>
+</section>
+<section class="wrap chapter split" id="guardian">
+<div><div class="label">03 &nbsp; / &nbsp; Guardian</div><h2>Review local evidence</h2></div>
+<div><p>Guardian assesses security on the device. Its report flags findings worth reviewing and shows where the scan lacked coverage.</p><p>A quiet scan has been measured on hardware. Coverage is limited, so a clear report can’t rule out malware. Remediation is still under evaluation.</p></div>
+</section>
+<section class="wrap chapter" id="media" hidden>
+<div class="label">On device</div><h2>Cortex in action</h2>
+<!-- Enable only after approval. See media/README.md. -->
+<template id="captures">
+<video controls playsinline preload="none" width="1920" height="1080" aria-label="Cortex device tour" poster="media/tour.webp" src="media/tour.mp4"><track default kind="captions" src="media/tour.vtt" srclang="en" label="English"></video>
+<div class="grid">
+<figure><img loading="lazy" src="media/cortex.webp" alt="Cortex system nodes arranged around the central rings"><figcaption>Cortex system map</figcaption></figure>
+<figure><img loading="lazy" src="media/nexus.webp" alt="NEXUS rings with input below and a reply on the right"><figcaption>Local conversation with Cori</figcaption></figure>
+<figure><img loading="lazy" src="media/weather.webp" alt="Compact forecast beside the system monitor"><figcaption>Weather and compact monitor</figcaption></figure>
+</div>
+</template>
+</section>
+<section class="wrap chapter split" id="engineering">
+<div><div class="label">04 &nbsp; / &nbsp; Engineering</div><h2>Test notes</h2></div>
+<div>
+<details open><summary>Cortex · 1080p at 30 FPS</summary><p>Cortex held steady at 30 FPS in qualified physical tests at 1080p. Results apply to those runs and can vary with workload.</p></details>
+<details><summary>ALLPHASE · Frame pacing</summary><p>Fixed-refresh pacing is available. Variable refresh rate and FreeSync support remain unverified.</p></details>
+<details><summary>Skills · Host tests</summary><p>The skills preview and learning from typed optimization requests have passed host tests. The skills interface hasn’t shipped, and permanent OS upgrade activation remains unverified.</p></details>
+</div>
+</section>
+<section class="wrap chapter split" id="downloads">
+<div><div class="label">05 &nbsp; / &nbsp; Releases</div><h2>Android edition</h2></div>
+<div><p>CINEX OS is in development. This site shares test results and feature updates. No firmware download is offered here.</p><a href="https://github.com/CodingSlapfu/CINEXOS-Web">Website repository ↗</a></div>
+</section>
 </main>
-<footer><a class="wordmark" href="#top"><img src="assets/pure-mark.svg" alt="" width="28" height="28"><span>CINEX <b>PURE</b></span></a><p>Independent development project by CodingSlapfu, with Bulma as AI engineering collaborator. Android, upstream Linux, hardware and Dragon Ball names remain the property of their respective owners. No OEM or franchise affiliation implied.</p><a href="https://github.com/CodingSlapfu">Development profile</a> · <a href="#top">Back to top</a></footer>
+<footer class="wrap"><span>CINEX OS</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
