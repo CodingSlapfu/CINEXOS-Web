@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const server=http.createServer((req,res)=>{
   const file=req.url.replace(/^\/CINEXOS-Web\//,'').replace(/^(legacy\/|)$/,'$1index.html');
   if(!/^(index.html|legacy\/index.html|site.css|site.js|assets\/[\w./-]+|media\/[\w.-]+)$/.test(file)||file.includes('..')||!fs.existsSync(file))return res.writeHead(404).end();
-  res.setHeader('Content-Type',({html:'text/html',css:'text/css',js:'text/javascript',svg:'image/svg+xml',woff2:'font/woff2'})[file.split('.').pop()]||'application/octet-stream');
+  res.setHeader('Content-Type',({html:'text/html',css:'text/css',js:'text/javascript',svg:'image/svg+xml',woff2:'font/woff2',webp:'image/webp',mp4:'video/mp4',vtt:'text/vtt'})[file.split('.').pop()]||'application/octet-stream');
   fs.createReadStream(file).pipe(res);
 });
 server.listen(0,'127.0.0.1',async()=>{
@@ -34,6 +34,16 @@ server.listen(0,'127.0.0.1',async()=>{
       assert(await page.evaluate(()=>[...document.links].every(a=>a.origin!==location.origin||document.getElementById(a.hash.slice(1)))));
       console.log(width,'passed');
     }
+    await page.goto(base+'#media');
+    const video=page.locator('#media video');
+    assert(await video.isVisible());
+    await video.evaluate(v=>{v.muted=true;v.preload='auto';v.load()});
+    await page.waitForFunction(()=>{const v=document.querySelector('#media video');return v.readyState>=1&&v.videoWidth===1920&&v.videoHeight===1080&&v.duration>25&&v.duration<36});
+    await video.evaluate(v=>v.play());
+    await page.waitForFunction(()=>document.querySelector('#media video').currentTime>0.3);
+    await video.evaluate(v=>v.pause());
+    assert(await page.evaluate(()=>[...document.querySelectorAll('#media img')].every(i=>i.complete&&i.naturalWidth===1920)));
+    console.log('Actual 1080p tour decoded and played');
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.goto(base);
     await page.getByRole('button',{name:'Pause motion'}).click();
